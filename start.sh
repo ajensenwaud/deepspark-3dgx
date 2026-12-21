@@ -10,7 +10,8 @@ need_ranks
 DRY=${DRY_RUN:-0}
 log() { echo "[start $(date +%H:%M:%S)] $*"; }
 die() { echo "[start] $*" >&2; exit 1; }
-API="http://127.0.0.1:$PORT"
+API="http://$([[ "$HOST" == 0.0.0.0 ]] && echo 127.0.0.1 || echo "$HOST"):$PORT"   # where the API listens
+AUTH=(); [[ -n "$API_KEY_FILE" ]] && AUTH=(-H "Authorization: Bearer $(cat "$API_KEY_FILE")")
 
 # 1. The mesh: each rank's port to each neighbour, and rank 0's address as each rank reaches it. On a switchless mesh
 #    every link is its own /24, so NCCL must pick each connection's port by the peer's subnet (NCCL 2.30.7 or later).
@@ -43,6 +44,7 @@ SERVE=(tensorfold-dsv41 serve /pack --host "$HOST" --port "$PORT" --name "$SERVE
 [[ "$THINKING" == 1 ]] && SERVE+=(--thinking) || SERVE+=(--no-thinking)
 [[ "$DRAFTS" == 1 ]] || SERVE+=(--no-drafts)
 [[ -n "$API_KEY_FILE" ]] && SERVE+=(--api-key-file /key/api.key)
+for h in $ALLOWED_HOSTS; do SERVE+=(--allowed-host "$h"); done
 SERVE+=("$@")
 CMD=()
 for (( r = 1; r < WORLD; r++ )); do CMD[r]="$(rank_args "$r")$(printf '%q ' tf-dsv41 follow /pack /assets)"; done
@@ -60,7 +62,7 @@ fi
 
 # 3. Preconditions: nothing of ours running, inputs complete on every node, memory, the lock
 for (( r = 0; r < WORLD; r++ )); do
-  on_rank "$r" "docker ps -a --format '{{.Names}}'" | grep -q "^$CONTAINER-" && die "a $CONTAINER container exists $(where "$r"): ./stop.sh first"
+  on_rank "$r" "docker ps -a --format '{{.Names}}'" | grep -qE "^$CONTAINER-(r[0-9]+|vision)\$" && die "a $CONTAINER container exists $(where "$r"): ./stop.sh first"
 done
 curl -s -o /dev/null --max-time 2 "$API/v1/models" && die "port $PORT already answers: another serve is up"
 check_inputs() { # rank: the same check on any node
@@ -133,7 +135,7 @@ fi
 
 # 5. Ready when /v1/models answers; a rank that exits first ends the wait
 t0=$(date +%s)
-until curl -sf --max-time 5 "$API/v1/models" >/dev/null; do
+until curl -sf --max-time 5 "${AUTH[@]}" "$API/v1/models" >/dev/null; do
   for (( r = 0; r < WORLD; r++ )); do
     on_rank "$r" "docker ps --format '{{.Names}}'" | grep -qx "$CONTAINER-r$r" ||
       { on_rank "$r" "docker logs --tail 40 $CONTAINER-r$r" 2>&1; die "rank $r exited (./stop.sh saves every log)"; }
@@ -143,5 +145,5 @@ until curl -sf --max-time 5 "$API/v1/models" >/dev/null; do
 done
 log "ready after $(( $(date +%s) - t0 )) s at $API"
 body='{"model":"'"$SERVED_NAME"'","messages":[{"role":"user","content":"What is 17 * 23? Answer with the number only."}],"max_tokens":64,"temperature":0,"chat_template_kwargs":{"enable_thinking":false}}'
-reply=$(curl -sf --max-time 600 -H 'Content-Type: application/json' -d "$body" "$API/v1/chat/completions") || die "warm-up request failed"
+reply=$(curl -sf --max-time 600 "${AUTH[@]}" -H 'Content-Type: application/json' -d "$body" "$API/v1/chat/completions") || die "warm-up request failed"
 log "warm-up: $(printf '%s' "$reply" | python3 -c 'import json,sys; r=json.load(sys.stdin)["choices"][0]; print(repr(r["message"].get("content")), r["finish_reason"])')"

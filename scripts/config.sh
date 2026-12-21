@@ -41,7 +41,7 @@ PACK="${PACK:-tfq}"   # tfq: this recipe's pack; exl3: the EXL3 2.9 bar pack, fo
 if [[ "$PACK" == tfq ]]; then
   # TFQ6 routed experts (2.5 bits) beside the release's own FP8 dense, MXFP4 drafter, BF16 head and vision tower
   PACK_ID="${PACK_ID:-ajensenwaud/DeepSeek-V4.1-Flash-1214-TFQ6}"
-  PACK_REV="${PACK_REV:-}"   # pinned when the pack is published
+  PACK_REV="${PACK_REV:-49b809e06bd27d5535034942d0dab724ac7f6b19}"
   PACK_DIR="${PACK_DIR:-$HOME/models/DeepSeek-V4.1-Flash-1214-TFQ6}"
 else
   # Mia-AiLab's 1214 pack. It keeps engram.wkv and four indexer.wk in fp16 (patch 0002, TF_DSV41_FLOAT_LINEAR=1).
@@ -69,6 +69,7 @@ RANK_KEY="${RANK_KEY:-$STATE_ROOT/rank.key}"   # TF_RANK_SECRET_FILE: the same o
 PORT="${PORT:-8888}"
 HOST="${HOST:-127.0.0.1}"              # another address needs API_KEY_FILE (the engine refuses keyless LAN serving)
 API_KEY_FILE="${API_KEY_FILE:-}"       # a file holding the API key, read by the server
+ALLOWED_HOSTS="${ALLOWED_HOSTS:-}"     # extra Host names a 127.0.0.1 bind accepts (e.g. a tunnel's), space-separated
 SERVED_NAME="${SERVED_NAME:-DeepSeek-V4.1-Flash-1214}"
 POOL="${POOL:-$CONTEXT}"               # positions the slots share (TF_DSV41_POOL_TOKENS)
 MAX_TOKENS="${MAX_TOKENS:-32768}"
