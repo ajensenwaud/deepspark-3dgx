@@ -1,0 +1,178 @@
+From 6f225f38a61bc532b6acf5800b4ce1cf6d68793b Mon Sep 17 00:00:00 2001
+From: ajensenwaud <ajensenwaud@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 21:50:23 +1100
+Subject: [PATCH 14/14] deepseek_v41: image prompts take the whole prefill, at
+ any world
+
+Fit for this tree (no patch 0077) and three ranks:
+
+- TF_DSV41_IMAGES=native refuses TF_DSV41_PREFILL_PIECES=1 at boot: pieces carry no image rows
+- begin() refuses a slot with staged images (warm turns fall back); admit() drops stale ones
+- An image prompt always takes a session admission, so its pages are planned even under 64 text rows
+- Host test: three ranks refuse together when one rank's image settings differ
+- vision_sidecar.zig's tests run with the device host tests
+---
+ zig/src/families/deepseek_v41/cuda_model.zig  |  4 +--
+ .../deepseek_v41/device_host_test.zig         |  1 +
+ zig/src/families/deepseek_v41/image_opts.zig  | 19 ++++++-------
+ .../deepseek_v41/session_protocol.zig         | 27 ++++++++++++++++++-
+ zig/src/families/deepseek_v41/target.zig      |  7 ++++-
+ 5 files changed, 45 insertions(+), 13 deletions(-)
+
+diff --git a/zig/src/families/deepseek_v41/cuda_model.zig b/zig/src/families/deepseek_v41/cuda_model.zig
+index b457c92b7..7161011c3 100644
+--- a/zig/src/families/deepseek_v41/cuda_model.zig
++++ b/zig/src/families/deepseek_v41/cuda_model.zig
+@@ -224,14 +224,14 @@ pub const Model = struct {
+         defer load_cache.deinit();
+         const protocol = @import("session_protocol.zig");
+         try protocol.preflight(&m.session.plan);
+-        // the image settings pick the bias tensors each rank loads and the prefill programs both ranks enter
++        // the image settings pick the bias tensors each rank loads and the prefill programs every rank enters
+         const vision = try @import("image_opts.zig").fromEnv();
+         protocol.agree(&m.session.plan, protocol.imageWire(vision.images, vision.bias)) catch |err| {
+             std.log.err("session preflight failed ({s}): TF_DSV41_IMAGES and TF_DSV41_BIAS_VL must be the same on every rank", .{@errorName(err)});
+             return err;
+         };
+         if (vision.images and !cuda_stage.isStaged(o))
+-            try @import("image_opts.zig").admitPrefill(o.own_prefill);
++            try @import("image_opts.zig").admitPrefill(o.own_prefill, try piecesEnv());
+         var so = try sg.optionsFromEnv();
+         if (o.stage_rank != null) so.enabled = false;
+         // rank 0's --prompt-cache-gib (or variable) on every rank: one resident limit, the same evictions
+diff --git a/zig/src/families/deepseek_v41/device_host_test.zig b/zig/src/families/deepseek_v41/device_host_test.zig
+index ef3320463..64b90a129 100644
+--- a/zig/src/families/deepseek_v41/device_host_test.zig
++++ b/zig/src/families/deepseek_v41/device_host_test.zig
+@@ -57,6 +57,7 @@ test {
+     _ = @import("session_restore_test.zig");
+     _ = @import("session_codec_test.zig");
+     _ = @import("session_protocol.zig");
++    _ = @import("vision_sidecar.zig");
+ }
+ 
+ test "slide admission: DeepSeek refuses before assets or checkpoint access" {
+diff --git a/zig/src/families/deepseek_v41/image_opts.zig b/zig/src/families/deepseek_v41/image_opts.zig
+index 108965404..daec5e2be 100644
+--- a/zig/src/families/deepseek_v41/image_opts.zig
++++ b/zig/src/families/deepseek_v41/image_opts.zig
+@@ -6,7 +6,7 @@ const Forward = @import("forward.zig").Forward;
+ /// The first virtual id of an image position; text ids sit below it.
+ pub const VBASE: u32 = 1 << 24;
+ 
+-/// Both ranks need the same image settings for checkpoint loading and prefill, even though only rank 0 has the rows.
++/// Every rank needs the same image settings for checkpoint loading and prefill, even though only rank 0 has the rows.
+ pub fn fromEnv() !struct { images: bool, bias: bool } {
+     const images = try @import("sys").environment.read(u64, "TF_DSV41_IMAGES", 0) == 1;
+     return .{ .images = images, .bias = images and try @import("env_validate.zig").imageBiasEnv() };
+@@ -58,24 +58,25 @@ pub fn textOnly(o: block.Options) bool {
+     return o.image_rows == 0 and !o.image_keep;
+ }
+ 
+-/// TF_DSV41_IMAGES=native needs the native prefill (TF_DSV41_OWN_PREFILL=1); TF_DSV41_PREFILL_PIECES=1 is supported
+-/// via per-slot vision buffers in target.zig (0077), while batched pieces/replays skip vision slots.
+-pub fn admitPrefill(own_prefill: bool) !void {
+-    if (own_prefill) return;
++/// TF_DSV41_IMAGES=native needs the whole native prefill: TF_DSV41_OWN_PREFILL=1 and TF_DSV41_PREFILL_PIECES off,
++/// since only GpuTarget.prefill takes a slot's image rows (Mia's 0077 brings them to pieces; not carried).
++pub fn admitPrefill(own_prefill: bool, pieces: bool) !void {
++    if (own_prefill and !pieces) return;
+     if (!@import("builtin").is_test)
+-        std.log.scoped(.dsv41).err("TF_DSV41_IMAGES=native needs TF_DSV41_OWN_PREFILL=1 (own prefill {})", .{own_prefill});
++        std.log.scoped(.dsv41).err("TF_DSV41_IMAGES=native needs TF_DSV41_OWN_PREFILL=1 and TF_DSV41_PREFILL_PIECES=0 (own prefill {}, pieces {})", .{ own_prefill, pieces });
+     return error.InvalidEnvironment;
+ }
+ 
+-test "image options: only text segments take the base-option runs; images need the native prefill" {
++test "image options: only text segments take the base-option runs; images need the whole native prefill" {
+     const vid = VBASE + 3;
+     const o: block.Options = .{};
+     try std.testing.expect(textOnly(segmentWith(o, true, true, &.{ 1, 2 })));
+     try std.testing.expect(textOnly(segmentWith(o, false, false, &.{ 1, vid })));
+     try std.testing.expect(!textOnly(segmentWith(o, true, true, &.{ 1, vid })));
+     try std.testing.expect(!textOnly(segmentWith(o, true, false, &.{ 1, vid }))); // keep without the image bias
+-    try admitPrefill(true);
+-    try std.testing.expectError(error.InvalidEnvironment, admitPrefill(false));
++    try admitPrefill(true, false);
++    try std.testing.expectError(error.InvalidEnvironment, admitPrefill(false, false));
++    try std.testing.expectError(error.InvalidEnvironment, admitPrefill(true, true));
+ }
+ 
+ test "image options: text segments keep the forward's options, image ones the keep step and their rows" {
+diff --git a/zig/src/families/deepseek_v41/session_protocol.zig b/zig/src/families/deepseek_v41/session_protocol.zig
+index c455ccf99..4b16cb6fe 100644
+--- a/zig/src/families/deepseek_v41/session_protocol.zig
++++ b/zig/src/families/deepseek_v41/session_protocol.zig
+@@ -6,7 +6,7 @@ const tp = @import("tp");
+ pub const identity = [2]i64{ 0x4453563431534553, 5 };
+ 
+ /// TF_DSV41_IMAGES / TF_DSV41_BIAS_VL as one boot frame ("DSV41IMG", bit 0 images, bit 1 the image bias): both decide
+-/// the bias tensors a rank loads and the prefill programs both ranks enter, so a rank set otherwise must refuse to boot.
++/// the bias tensors a rank loads and the prefill programs every rank enters, so a rank set otherwise must refuse to boot.
+ pub fn imageWire(images: bool, bias: bool) [2]i64 {
+     return .{ 0x44535634314d4947, @as(i64, @intFromBool(images)) | @as(i64, @intFromBool(bias)) << 1 };
+ }
+@@ -125,3 +125,28 @@ test "session protocol: ranks with different image settings both refuse; the sam
+         for (result) |err| try t.expectEqual(expected, err);
+     }
+ }
++
++test "session protocol: at three ranks one rank's other image settings make every rank refuse" {
++    const t = std.testing;
++    for ([_][2]bool{ .{ true, true }, .{ true, false }, .{ false, false } }) |third| {
++        const listener = try tp.bootstrap.testListener();
++        defer tp.sock.close(listener.fd);
++        const deadline = tp.sock.nowNs() + timeout_ns;
++        var fds: [3][tp.planlink.max_ranks]tp.sock.Fd = @splat(@splat(-1));
++        for (1..3) |rank| {
++            fds[rank][0] = try tp.sock.connect("localhost", listener.port, deadline);
++            fds[0][rank] = try tp.sock.accept(listener.fd, deadline);
++        }
++        var plans: [3]tp.planlink.PlanLink = undefined;
++        for (&plans, 0..) |*p, rank| p.* = tp.planlink.PlanLink.init(@intCast(rank), 3, fds[rank]);
++        defer for (&plans) |*p| p.close();
++        const wires = [3][2]i64{ imageWire(true, true), imageWire(true, true), imageWire(third[0], third[1]) };
++        var result: [3]?anyerror = .{ null, null, null };
++        var threads: [2]std.Thread = undefined;
++        for (&threads, 1..) |*th, rank| th.* = try std.Thread.spawn(.{}, run, .{ &plans[rank], wires[rank], &result[rank] });
++        run(&plans[0], wires[0], &result[0]);
++        for (threads) |th| th.join();
++        const expected: ?anyerror = if (third[0] and third[1]) null else error.SessionProtocolMismatch;
++        for (result) |err| try t.expectEqual(expected, err);
++    }
++}
+diff --git a/zig/src/families/deepseek_v41/target.zig b/zig/src/families/deepseek_v41/target.zig
+index 72553d710..56761554b 100644
+--- a/zig/src/families/deepseek_v41/target.zig
++++ b/zig/src/families/deepseek_v41/target.zig
+@@ -109,6 +109,8 @@ pub const GpuTarget = struct {
+     fn admit(p: *anyopaque, slot: u32, max_new: u64) void {
+         const t = self_(p);
+         if (slot < t.max_new.len) t.max_new[slot] = max_new;
++        // a new request: images an earlier one staged and never prefilled are not its own
++        if (slot < t.slot_images.len) t.slot_images[slot] = &.{};
+     }
+ 
+     fn firstMask(p: *anyopaque, slot: u32, bits: []const u32) void {
+@@ -199,7 +201,8 @@ pub const GpuTarget = struct {
+             for (imgs) |im| m = @min(m, @as(usize, im.at));
+             break :blk m;
+         } else eff_ids.len;
+-        const at: usize = if (t.sessions != null and (imgs.len == 0 or text_end >= ced.session_min)) blk: {
++        // an image prompt with a short text prefix still takes an admission (a miss): its pages planned
++        const at: usize = if (t.sessions != null) blk: {
+             const probe = eff_ids[0..text_end];
+             const extra: u64 = @intCast(eff_ids.len - text_end);
+             const r = try @import("request_admission.zig").resumeRequest(t.sessions.?, probe, (max_new orelse 0) + extra);
+@@ -282,6 +285,8 @@ pub const GpuTarget = struct {
+         const t = self_(p);
+         if (!available(p, slot)) return error.SlotUnavailable;
+         if (!(t.own_prefill and t.prompt_tail == .verify)) return error.NoPieces;
++        // pieces carry no image rows (Mia's 0077 not carried): an image prompt takes the whole prefill
++        if (t.takeImages(slot).len > 0) return error.NoPieces;
+         if (t.f.opts.trace) try @import("layer_hash_forward.zig").begin(t.f, slot, ids);
+         _ = t.takeReplayed(slot); // a batched replay of a request that never finished is not this one's
+         const planned = t.admission;
+-- 
+2.53.0
+

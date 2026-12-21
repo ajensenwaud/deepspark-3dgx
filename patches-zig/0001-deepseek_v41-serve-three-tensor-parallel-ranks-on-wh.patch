@@ -1,0 +1,108 @@
+From 543b654c6250b9b1c62ac9a0affa1864bd19ed01 Mon Sep 17 00:00:00 2001
+From: Christopher Maher <7034124+Defilan@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 09:54:37 -0800
+Subject: [PATCH 1/3] deepseek_v41: serve three tensor-parallel ranks on whole
+ output groups
+
+At three ranks DeepSeek-V4.1's 64 heads split 24/24/16 by output groups
+(3/3/2), and with the 24-head prefill (#5461) and decode attention (#5480)
+in, the admission checks were the last refusal: serving and nativePrefill
+returned BadWorld whenever 64 % world != 0.
+
+serving() now admits world 3 when every rank's share is whole output
+groups, as plan.build already does, and nativePrefill() checks every
+rank's own share: whole 32-head tiles, or 16 or 24 heads padded to the
+32-head core in whole groups (block_prefill_attn's own rule). Other uneven
+worlds stay refused.
+
+(cherry picked from commit 2cd9794265540457991718295a141ba1d1a5bb78)
+---
+ .../families/deepseek_v41/block_admission.zig | 18 +++++++++---
+ zig/src/families/deepseek_v41/world3_test.zig | 29 ++++++++++++++++---
+ 2 files changed, 39 insertions(+), 8 deletions(-)
+
+diff --git a/zig/src/families/deepseek_v41/block_admission.zig b/zig/src/families/deepseek_v41/block_admission.zig
+index b10057421..7ca1dd74a 100644
+--- a/zig/src/families/deepseek_v41/block_admission.zig
++++ b/zig/src/families/deepseek_v41/block_admission.zig
+@@ -1,16 +1,26 @@
+ //! Decode admission bounds every scratch dimension before emitting a view or launch.
+ const std = @import("std");
+ const Config = @import("config.zig").Config;
++const partition = @import("partition.zig");
+ 
+-/// Serving needs the even split: three ranks plan and write rank files, but have no exchanges yet.
++/// Serving needs the even split, or three ranks on whole output groups, such as 64 heads in 8 groups as 24, 24 and 16.
+ pub fn serving(c: *const Config, world: u32) !void {
+-    if (world == 0 or c.heads % world != 0 or c.o_groups % world != 0) return error.BadWorld;
++    if (world == 0 or (world != 3 and (c.heads % world != 0 or c.o_groups % world != 0))) return error.BadWorld;
++    for (0..world) |r| _ = partition.outputShare(c.heads, c.o_groups, r, world) catch return error.BadWorld;
+ }
+ 
++/// Every rank's heads must reach the prefill core: whole 32-head tiles, or 16 or 24 padded to 32 in whole groups.
+ pub fn nativePrefill(c: *const Config, world: u32) !void {
+-    if (world == 0 or c.heads % world != 0) return error.BadWorld;
++    try serving(c, world);
+     const tile: u32 = @intCast(@import("block_prefill.zig").bmq);
+-    if (c.heads / world != 16 and (c.heads / world) % tile != 0) return error.UnsupportedPrefillHeads;
++    const pf_heads = @import("prefill_heads.zig");
++    for (0..world) |r| {
++        const heads = (try partition.outputShare(c.heads, c.o_groups, r, world)).len;
++        const width = heads / (try partition.outputGroups(c.o_groups, r, world)).len;
++        if (!pf_heads.padded(heads) and heads % tile != 0) return error.UnsupportedPrefillHeads;
++        // block_prefill_attn.attention's own rule: a padded share's groups tile the core's 32 heads whole
++        if (pf_heads.padded(heads) and @as(u32, @intCast(pf_heads.core_heads)) % width != 0) return error.UnsupportedPrefillHeads;
++    }
+ }
+ 
+ pub fn options(c: *const Config, o: anytype, layers: []const u32, n: i64) !void {
+diff --git a/zig/src/families/deepseek_v41/world3_test.zig b/zig/src/families/deepseek_v41/world3_test.zig
+index 68155d0ae..a23acdb8d 100644
+--- a/zig/src/families/deepseek_v41/world3_test.zig
++++ b/zig/src/families/deepseek_v41/world3_test.zig
+@@ -207,7 +207,7 @@ test "world three: the default configuration plans every rank, each with its own
+     }
+ }
+ 
+-test "world three: other uneven worlds and every serving path are still refused" {
++test "world three: serving admits three ranks on whole output groups, and other uneven worlds are still refused" {
+     const a = testing.allocator;
+     const c: Config = .{};
+     var pack = try defaultPack(a, &c);
+@@ -216,9 +216,30 @@ test "world three: other uneven worlds and every serving path are still refused"
+     try testing.expectError(error.BadWorld, plan.build(a, &c, &pack, .{ .rank = 3, .world = 3 }));
+     const two_groups = config.tiny();
+     try testing.expectError(error.BadWorld, plan.build(a, &two_groups, &pack, .{ .rank = 0, .world = 3 }));
+-    for ([_]u32{ 1, 2, 4 }) |world| try admission.serving(&c, world);
+-    try testing.expectError(error.BadWorld, admission.serving(&c, 3));
+-    try testing.expectError(error.BadWorld, admission.nativePrefill(&c, 3));
++    for ([_]u32{ 1, 2, 3, 4 }) |world| try admission.serving(&c, world);
++    for ([_]u32{ 1, 2, 3, 4 }) |world| try admission.nativePrefill(&c, world);
++    for ([_]u32{ 0, 5, 6, 7 }) |world| try testing.expectError(error.BadWorld, admission.serving(&c, world));
++    for ([_]u32{ 0, 5, 6, 7 }) |world| try testing.expectError(error.BadWorld, admission.nativePrefill(&c, world));
++    try testing.expectError(error.BadWorld, admission.serving(&two_groups, 3));
++    try testing.expectError(error.BadWorld, admission.nativePrefill(&two_groups, 3));
++    // 40 heads a rank: whole groups, but neither padded nor whole 32-head tiles for the prefill core
++    var forty: Config = .{};
++    forty.heads = 120;
++    forty.o_groups = 12;
++    try admission.serving(&forty, 3);
++    try testing.expectError(error.UnsupportedPrefillHeads, admission.nativePrefill(&forty, 3));
++    // 40 heads in 5 groups split 16, 16 and 8: only the last rank's share is refused
++    var short: Config = .{};
++    short.heads = 40;
++    short.o_groups = 5;
++    try admission.serving(&short, 3);
++    try testing.expectError(error.UnsupportedPrefillHeads, admission.nativePrefill(&short, 3));
++    // 72 heads in 3 groups: 24 a rank in one group of 24, which does not tile the 32-head core
++    var wide: Config = .{};
++    wide.heads = 72;
++    wide.o_groups = 3;
++    try admission.serving(&wide, 3);
++    try testing.expectError(error.UnsupportedPrefillHeads, admission.nativePrefill(&wide, 3));
+     var arena = std.heap.ArenaAllocator.init(a);
+     defer arena.deinit();
+     const b = arena.allocator();
+-- 
+2.53.0
+

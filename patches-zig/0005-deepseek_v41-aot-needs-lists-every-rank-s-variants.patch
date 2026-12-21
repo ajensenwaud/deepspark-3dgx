@@ -1,0 +1,33 @@
+From 5604e15e46c5253e6201425e59d9effc7e767f12 Mon Sep 17 00:00:00 2001
+From: ajensenwaud <ajensenwaud@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 08:13:12 +1100
+Subject: [PATCH 5/5] deepseek_v41: aot-needs lists every rank's variants
+
+- One kit serves every rank, but aot-needs listed rank 0's shapes only
+- At world 3 the 16-head rank needs its own widths (wq_b 1280 x 8192); its first prompt failed MissingTritonVariant
+---
+ zig/src/families/deepseek_v41/aot_needs.zig | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/zig/src/families/deepseek_v41/aot_needs.zig b/zig/src/families/deepseek_v41/aot_needs.zig
+index 7617660a3..30476f703 100644
+--- a/zig/src/families/deepseek_v41/aot_needs.zig
++++ b/zig/src/families/deepseek_v41/aot_needs.zig
+@@ -580,7 +580,13 @@ pub fn main(gpa: std.mem.Allocator, io: std.Io, sigs_path: []const u8, out_path:
+     try log.print("aot-needs: limit {d}, {d} slot(s), rows cap {d}, prefill rows {d}, index budget {d} MiB, R1 {}, drafts {}, slot drafts {} (group {d}), world {d}, pool {s}\n", .{ sv.o.limit, sv.slots, sv.cap, sv.o.prefill_rows, sv.o.index_budget >> 20, sv.o.r1, sv.drafts, sv.slot_drafts, sv.group, sv.o.world, if (sv.o.pool) |p| (if (p.split) "split" else "on") else "none (contiguous slot)" });
+     var n: Needs = .{ .gpa = gpa, .sigs = &parsed.value.kernels };
+     defer n.deinit();
+-    for (try @import("float_linear.zig").tables(a, &cfg, &w, &@import("serve_knobs.zig").env, log)) |t| try enumerate(gpa, &n, &cfg, &t, sv, log);
++    const tables = try @import("float_linear.zig").tables(a, &cfg, &w, &@import("serve_knobs.zig").env, log);
++    // every rank's shapes: one kit serves them all, and at world 3 the 16-head rank's widths differ from the others'
++    for (0..sv.o.world) |r| {
++        var sr = sv;
++        sr.o.rank = @intCast(r);
++        for (tables) |t| try enumerate(gpa, &n, &cfg, &t, sr, log);
++    }
+     var out: std.Io.Writer.Allocating = .init(gpa);
+     defer out.deinit();
+     const ow = &out.writer;
+-- 
+2.53.0
+

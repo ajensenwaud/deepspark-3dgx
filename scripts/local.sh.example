@@ -1,0 +1,8 @@
+# Copy to scripts/local.sh (gitignored) and fill in this cluster's nodes. Sourced first by scripts/config.sh.
+# Rank 0 (the API) is the node you run the scripts on ('-'); the others are ssh targets, in rank order.
+RANK_HOSTS=(- user@node2 user@node3)
+# The rank whose node holds SRC_DIR (the release's Engram shards); it packs every rank's rows.
+ENGRAM_RANK=0
+# An interface every node reaches the others on, for NCCL's bootstrap (empty: NCCL picks).
+BOOT_IF=
+# LOCK_FILE=$HOME/.gpu.lock

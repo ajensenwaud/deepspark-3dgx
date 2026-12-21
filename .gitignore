@@ -1,0 +1,5 @@
+scripts/local.sh
+logs/
+*.part
+__pycache__/
+docs/MIA-LEVERS.md

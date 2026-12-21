@@ -1,0 +1,360 @@
+From 575f54386863e32847369276fab7121a8f7af9c3 Mon Sep 17 00:00:00 2001
+From: ajensenwaud <ajensenwaud@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 10:56:49 +1100
+Subject: [PATCH] deepseek_v41: TFQ experts at three ranks, each a 768-column
+ share of every expert
+
+- Cut every expert by width: gate and up keep their rows, down its columns, on TFQ's 128 tiles.
+- Same cut as the release's shared expert, so the MoE stays rank-local before the exchange.
+- Admit TFQ packs at TF_TP_WORLD=1 or 3; refuse other worlds by name (world 4's 576 columns are off the grid).
+- Host test: rows equal the whole expert's, down's rank parts sum to the whole, A16 and A8.
+---
+ zig/src/cuda/tfq6.zig                         |   1 +
+ zig/src/cuda/tfq6_host_test.zig               |  57 ++++++++
+ zig/src/cuda/tfq6_moe_width.zig               | 130 ++++++++++++++++++
+ zig/src/families/deepseek_v41/cuda_format.zig |  14 +-
+ zig/src/families/deepseek_v41/cuda_model.zig  |   3 +-
+ zig/src/families/deepseek_v41/kernels.zig     |  13 +-
+ .../deepseek_v41/tfq6_moe_host_test.zig       |   9 +-
+ 7 files changed, 219 insertions(+), 8 deletions(-)
+ create mode 100644 zig/src/cuda/tfq6_moe_width.zig
+
+diff --git a/zig/src/cuda/tfq6.zig b/zig/src/cuda/tfq6.zig
+index 45ee17861..ac36aac3e 100644
+--- a/zig/src/cuda/tfq6.zig
++++ b/zig/src/cuda/tfq6.zig
+@@ -10,6 +10,7 @@ const stream_ = @import("stream.zig");
+ const kernels = @import("kernels.zig");
+ const memory = @import("memory.zig");
+ pub const moe_rt = @import("tfq6_moe.zig");
++pub const moe_width = @import("tfq6_moe_width.zig");
+ 
+ pub const MoeLayer = moe_rt.MoeLayer;
+ pub const OwnedMoeLayer = moe_rt.OwnedMoeLayer;
+diff --git a/zig/src/cuda/tfq6_host_test.zig b/zig/src/cuda/tfq6_host_test.zig
+index 698c774b6..4ead38fe4 100644
+--- a/zig/src/cuda/tfq6_host_test.zig
++++ b/zig/src/cuda/tfq6_host_test.zig
+@@ -264,6 +264,63 @@ test "CUDA TFQ v6: MoE EP-in-TP compaction preserves shared su_off and exact CPU
+     }
+ }
+ 
++test "CUDA TFQ v6: MoE width cuts keep gate and up rows exactly, and down's rank parts sum to the whole" {
++    const gpa = std.testing.allocator;
++    const width = @import("tfq6_moe_width.zig");
++    const experts: u32 = 3;
++    const dims: u32 = 256;
++    const inter: u32 = 384;
++    var prng = std.Random.DefaultPrng.init(0x7F666003);
++    const rng = prng.random();
++    var x: [dims]f32 = undefined;
++    for (&x) |*v| v.* = rng.float(f32) * 2.0 - 1.0;
++    var h: [inter]f32 = undefined;
++    for (&h) |*v| v.* = rng.float(f32) * 2.0 - 1.0;
++    const raw = try buildTestMoeShard(gpa, experts, dims, inter, true, true, 0xC3);
++    defer gpa.free(raw);
++    const p = try tfq6.validateTfp6Shard(raw);
++    const full = try moe.buildMoeMetas(gpa, p, experts, dims, inter, 0, experts);
++    defer gpa.free(full);
++    const Span = struct { lo: u32, len: u32 };
++    const cuts = [_][]const Span{ &.{ .{ .lo = 0, .len = 128 }, .{ .lo = 128, .len = 128 }, .{ .lo = 256, .len = 128 } }, &.{ .{ .lo = 0, .len = 256 }, .{ .lo = 256, .len = 128 } } };
++    for ([_]bool{ false, true }) |a8| for (cuts) |cut| for (full, 0..) |fm, e| {
++        var gate: [inter]f64 = undefined;
++        var up: [inter]f64 = undefined;
++        var down: [dims]f64 = undefined;
++        const gu_w: usize = @intCast(try tfq6.tensorU32Words(inter, dims, fm.gate_rate_x2));
++        const up_w: usize = @intCast(try tfq6.tensorU32Words(inter, dims, fm.up_rate_x2));
++        const dn_w: usize = @intCast(try tfq6.tensorU32Words(dims, inter, fm.down_rate_x2));
++        const gu_s: usize = @intCast(tfq6.matScales(inter, dims));
++        try tfq6.matvecRef(p.weights[@intCast(fm.gate_word_off)..][0..gu_w], p.scales[fm.gate_sc_off..][0..gu_s], inter, dims, fm.gate_rate_x2, p.su_sv[fm.gate_su_off..][0..dims], p.su_sv[fm.gate_sv_off..][0..inter], &x, a8, &gate);
++        try tfq6.matvecRef(p.weights[@intCast(fm.up_word_off)..][0..up_w], p.scales[fm.up_sc_off..][0..gu_s], inter, dims, fm.up_rate_x2, p.su_sv[fm.up_su_off..][0..dims], p.su_sv[fm.up_sv_off..][0..inter], &x, a8, &up);
++        try tfq6.matvecRef(p.weights[@intCast(fm.down_word_off)..][0..dn_w], p.scales[fm.down_sc_off..][0..gu_s], dims, inter, fm.down_rate_x2, p.su_sv[fm.down_su_off..][0..inter], p.su_sv[fm.down_sv_off..][0..dims], &h, a8, &down);
++        var sum: [dims]f64 = @splat(0.0);
++        for (cut) |s| {
++            var c = try width.compact(gpa, p, experts, dims, inter, s.lo, s.len);
++            defer c.deinit(gpa);
++            const cw = std.mem.bytesAsSlice(u32, c.words);
++            const cs = std.mem.bytesAsSlice(u16, c.scales);
++            const cv = std.mem.bytesAsSlice(u16, c.su_sv);
++            const cm = c.metas[e];
++            try std.testing.expectEqual(cm.gate_su_off, cm.up_su_off);
++            const n: usize = s.len;
++            const sc: usize = @intCast(tfq6.matScales(s.len, dims));
++            var y: [inter]f64 = undefined;
++            try tfq6.matvecRef(cw[@intCast(cm.gate_word_off)..], cs[cm.gate_sc_off..][0..sc], s.len, dims, cm.gate_rate_x2, cv[cm.gate_su_off..][0..dims], cv[cm.gate_sv_off..][0..n], &x, a8, y[0..n]);
++            for (0..n) |i| try std.testing.expectEqual(gate[s.lo + i], y[i]);
++            try tfq6.matvecRef(cw[@intCast(cm.up_word_off)..], cs[cm.up_sc_off..][0..sc], s.len, dims, cm.up_rate_x2, cv[cm.up_su_off..][0..dims], cv[cm.up_sv_off..][0..n], &x, a8, y[0..n]);
++            for (0..n) |i| try std.testing.expectEqual(up[s.lo + i], y[i]);
++            var part: [dims]f64 = undefined;
++            try tfq6.matvecRef(cw[@intCast(cm.down_word_off)..], cs[cm.down_sc_off..][0..sc], dims, s.len, cm.down_rate_x2, cv[cm.down_su_off..][0..n], cv[cm.down_sv_off..][0..dims], h[s.lo..][0..n], a8, &part);
++            for (&sum, part) |*a, b| a.* += b;
++        }
++        for (down, sum) |want, got| try std.testing.expectApproxEqAbs(want, got, 1e-9 * (1.0 + @abs(want)));
++    };
++    // off the 128 grid, past the width, or empty: refused
++    for ([_]Span{ .{ .lo = 64, .len = 128 }, .{ .lo = 256, .len = 256 }, .{ .lo = 0, .len = 0 }, .{ .lo = 0, .len = 192 } }) |s|
++        try std.testing.expectError(error.InvalidTfq6Geometry, width.compact(gpa, p, experts, dims, inter, s.lo, s.len));
++}
++
+ test "CUDA TFQ v6: MoE bucketing geometry, maxTiles bound, and EP-in-TP sentinel permutation" {
+     const gpa = std.testing.allocator;
+     try std.testing.expectEqual(@as(u32, 8), moe.pickTileBm(4, 8, 128));
+diff --git a/zig/src/cuda/tfq6_moe_width.zig b/zig/src/cuda/tfq6_moe_width.zig
+new file mode 100644
+index 000000000..d33f732c7
+--- /dev/null
++++ b/zig/src/cuda/tfq6_moe_width.zig
+@@ -0,0 +1,130 @@
++//! CUDA TFQ v6 routed experts cut by width for tensor-parallel ranks: every expert, a slice of its width.
++//! gate and up keep rows [lo, lo + len); down keeps columns [lo, lo + len). TFQ tiles are 128 x 128 and stand
++//! alone (S_u and the Hadamard on their columns, S_v on their rows), so a cut on that grid is exact: the ranks'
++//! down outputs add up to the whole expert's.
++const std = @import("std");
++const tfq6 = @import("tfq3_format.zig").tfq6;
++const moe = @import("tfq6_moe.zig");
++const flags = @import("tfq6_flags.zig");
++const Driver = @import("driver.zig").Driver;
++const DeviceBuffer = @import("memory.zig").DeviceBuffer;
++
++const Lists = struct {
++    words: std.ArrayList(u32) = .empty,
++    scales: std.ArrayList(u16) = .empty,
++    susv: std.ArrayList(u16) = .empty,
++
++    fn deinit(l: *Lists, gpa: std.mem.Allocator) void {
++        l.words.deinit(gpa);
++        l.scales.deinit(gpa);
++        l.susv.deinit(gpa);
++    }
++
++    fn put(comptime T: type, gpa: std.mem.Allocator, to: *std.ArrayList(T), v: []align(1) const T) !void {
++        @memcpy(try to.addManyAsSlice(gpa, v.len), v);
++    }
++
++    fn at32(len: usize) !u32 {
++        return std.math.cast(u32, len) orelse error.Tfq6Overflow;
++    }
++
++    /// Row blocks [r0, r0 + nr) of a matrix `nbc` column blocks wide; returns (word, scale) offsets.
++    fn rows(l: *Lists, gpa: std.mem.Allocator, p: tfq6.Tfp6Shard, word_off: u64, sc_off: u32, rate_x2: u32, nbc: usize, r0: usize, nr: usize) !struct { u64, u32 } {
++        const bw: usize = (try tfq6.rateSpec(rate_x2)).block128Words();
++        const at: struct { u64, u32 } = .{ l.words.items.len, try at32(l.scales.items.len) };
++        try put(u32, gpa, &l.words, p.weights[@as(usize, @intCast(word_off)) + r0 * nbc * bw ..][0 .. nr * nbc * bw]);
++        try put(u16, gpa, &l.scales, p.scales[sc_off + r0 * nbc ..][0 .. nr * nbc]);
++        return at;
++    }
++
++    /// Column blocks [c0, c0 + nc) of every one of `nbr` row blocks of a matrix `nbc` column blocks wide.
++    fn cols(l: *Lists, gpa: std.mem.Allocator, p: tfq6.Tfp6Shard, word_off: u64, sc_off: u32, rate_x2: u32, nbr: usize, nbc: usize, c0: usize, nc: usize) !struct { u64, u32 } {
++        const bw: usize = (try tfq6.rateSpec(rate_x2)).block128Words();
++        const at: struct { u64, u32 } = .{ l.words.items.len, try at32(l.scales.items.len) };
++        for (0..nbr) |br| {
++            try put(u32, gpa, &l.words, p.weights[@as(usize, @intCast(word_off)) + (br * nbc + c0) * bw ..][0 .. nc * bw]);
++            try put(u16, gpa, &l.scales, p.scales[sc_off + br * nbc + c0 ..][0..nc]);
++        }
++        return at;
++    }
++
++    fn halves(l: *Lists, gpa: std.mem.Allocator, v: []align(1) const u16) !u32 {
++        const at = try at32(l.susv.items.len);
++        try put(u16, gpa, &l.susv, v);
++        return at;
++    }
++};
++
++/// Every expert of a validated MoE shard, each cut to width [lo, lo + len) of `inter` (128-column blocks).
++pub fn compact(gpa: std.mem.Allocator, p: tfq6.Tfp6Shard, experts: u32, dims: u32, inter: u32, lo: u32, len: u32) !moe.CompactedMoeSlice {
++    if (len == 0 or lo % 128 != 0 or len % 128 != 0 or @as(u64, lo) + len > inter) return error.InvalidTfq6Geometry;
++    const full = try moe.buildMoeMetas(gpa, p, experts, dims, inter, 0, experts);
++    defer gpa.free(full);
++    const a8 = try flags.uniformMoe("MoE metadata", p.metas);
++    var l: Lists = .{};
++    defer l.deinit(gpa);
++    const metas = try gpa.alloc(tfq6.ExpertMeta, experts);
++    errdefer gpa.free(metas);
++    const r0: usize = lo / 128;
++    const nr: usize = len / 128;
++    const in_blocks: usize = dims / 128; // gate and up columns, down rows
++    const out_blocks: usize = inter / 128; // gate and up rows, down columns
++    for (full, metas) |em, *nm| {
++        nm.* = em;
++        if (em.hasGate()) {
++            nm.gate_word_off, nm.gate_sc_off = try l.rows(gpa, p, em.gate_word_off, em.gate_sc_off, em.gate_rate_x2, in_blocks, r0, nr);
++            if (em.flags & 1 != 0) nm.gate_su_off = try l.halves(gpa, p.su_sv[em.gate_su_off..][0..dims]);
++            if (em.flags & 2 != 0) nm.gate_sv_off = try l.halves(gpa, p.su_sv[em.gate_sv_off + lo ..][0..len]);
++        }
++        nm.up_word_off, nm.up_sc_off = try l.rows(gpa, p, em.up_word_off, em.up_sc_off, em.up_rate_x2, in_blocks, r0, nr);
++        // gate and up may share one S_u (shared groups); keep the alias
++        const shared_su = em.hasGate() and em.flags & 1 != 0 and em.flags & 4 != 0 and em.gate_su_off == em.up_su_off;
++        if (em.flags & 4 != 0) nm.up_su_off = if (shared_su) nm.gate_su_off else try l.halves(gpa, p.su_sv[em.up_su_off..][0..dims]);
++        if (em.flags & 8 != 0) nm.up_sv_off = try l.halves(gpa, p.su_sv[em.up_sv_off + lo ..][0..len]);
++        nm.down_word_off, nm.down_sc_off = try l.cols(gpa, p, em.down_word_off, em.down_sc_off, em.down_rate_x2, in_blocks, out_blocks, r0, nr);
++        if (em.flags & 16 != 0) nm.down_su_off = try l.halves(gpa, p.su_sv[em.down_su_off + lo ..][0..len]);
++        if (em.flags & 32 != 0) nm.down_sv_off = try l.halves(gpa, p.su_sv[em.down_sv_off..][0..dims]);
++    }
++    const words = try gpa.dupe(u8, std.mem.sliceAsBytes(l.words.items));
++    errdefer gpa.free(words);
++    const scales = try gpa.dupe(u8, std.mem.sliceAsBytes(l.scales.items));
++    errdefer gpa.free(scales);
++    const su_sv = try gpa.dupe(u8, std.mem.sliceAsBytes(l.susv.items));
++    return .{ .words = words, .scales = scales, .su_sv = su_sv, .metas = metas, .has_gate = full[0].hasGate(), .prefers_a8 = a8 };
++}
++
++/// Upload one layer's shard bytes cut to width [lo, lo + len): the rank holds every expert, `len` wide.
++pub fn upload(gpa: std.mem.Allocator, d: *const Driver, path: []const u8, bytes: []const u8, experts: u32, dims: u32, inter: u32, lo: u32, len: u32) !moe.OwnedMoeLayer {
++    const p = try tfq6.validateTfp6Shard(bytes);
++    const has_gate = try moe.shardHasGate(p, experts);
++    try flags.validateMoeBackend(path, p.metas, try flags.uniformMoe(path, p.metas), has_gate, experts);
++    var c = try compact(gpa, p, experts, dims, inter, lo, len);
++    defer c.deinit(gpa);
++    var w = try DeviceBuffer.fromHost(d, c.words);
++    errdefer w.free();
++    var sc = try DeviceBuffer.fromHost(d, c.scales);
++    errdefer sc.free();
++    var susv: ?DeviceBuffer = if (c.su_sv.len > 0) try DeviceBuffer.fromHost(d, c.su_sv) else null;
++    errdefer if (susv) |*b| b.free();
++    var m = try DeviceBuffer.fromHost(d, std.mem.sliceAsBytes(c.metas));
++    errdefer m.free();
++    return .{
++        .layer = .{
++            .words = w.ptr,
++            .scales = sc.ptr,
++            .su_sv = if (susv) |b| b.ptr else 0,
++            .metas = m.ptr,
++            .dims = dims,
++            .inter = len,
++            .experts = experts,
++            .total_experts = experts,
++            .has_gate = c.has_gate,
++            .prefers_a8 = c.prefers_a8,
++        },
++        .words = w,
++        .scales = sc,
++        .su_sv = susv,
++        .metas = m,
++        .bytes = w.len + sc.len + (if (susv) |b| b.len else 0) + m.len,
++    };
++}
+diff --git a/zig/src/families/deepseek_v41/cuda_format.zig b/zig/src/families/deepseek_v41/cuda_format.zig
+index 3fd408cbb..2351660f6 100644
+--- a/zig/src/families/deepseek_v41/cuda_format.zig
++++ b/zig/src/families/deepseek_v41/cuda_format.zig
+@@ -14,17 +14,29 @@ pub const release_world = 4;
+ pub const release_world_problem = "DeepSeek V4.1 CUDA: the release's FP8 and MXFP4 weights run at TF_TP_WORLD=4 " ++
+     "(72 GiB a rank); other worlds need the EXL3 pack";
+ 
++pub const tfq6_world_problem = "DeepSeek V4.1 CUDA: TFQ experts run at TF_TP_WORLD=1 or 3 (each rank holds a " ++
++    "128-column share of every expert)";
++
+ pub const release_preview_problem = "DeepSeek V4.1 CUDA: the release weights are not admitted yet (the FP32 " ++
+     "compressor and mHC arms and the teacher-forced comparison are open); TF_DSV41_RELEASE_PREVIEW=1 runs them";
+ 
+ /// The refusal's text for `c` at `world` (`preview`: TF_DSV41_RELEASE_PREVIEW=1), null when this engine runs it.
+ pub fn problem(c: *const Config, world: u32, preview: bool) ?[]const u8 {
+     if (c.format != .release_fp8) return null;
+-    if (c.tfq6_moe and world == 1) return null;
++    if (c.tfq6_moe) return if ((world == 1 or world == 3) and tfq6Cuts(c, world)) null else tfq6_world_problem;
+     if (world != release_world) return release_world_problem;
+     return if (preview) null else release_preview_problem;
+ }
+ 
++/// Every rank's share of the experts' width sits on TFQ's 128-column tiles.
++pub fn tfq6Cuts(c: *const Config, world: u32) bool {
++    for (0..world) |r| {
++        const s = @import("partition.zig").expertShare(c, r, world) catch return false;
++        if (s.lo % 128 != 0 or s.len % 128 != 0) return false;
++    }
++    return world > 0;
++}
++
+ /// Gate format admission and boot release assets before opening the pack.
+ pub fn admit(k: *dk.Kernels, ctx: *const cuda.Context, io: std.Io, c: *const Config, rank: u32, world: u32) !void {
+     const preview = try environment.read(bool, "TF_DSV41_RELEASE_PREVIEW", false);
+diff --git a/zig/src/families/deepseek_v41/cuda_model.zig b/zig/src/families/deepseek_v41/cuda_model.zig
+index cfe8c5a3f..2bb8cfffe 100644
+--- a/zig/src/families/deepseek_v41/cuda_model.zig
++++ b/zig/src/families/deepseek_v41/cuda_model.zig
+@@ -306,7 +306,8 @@ pub const Model = struct {
+         }.of;
+         if (cache) |c| std.log.info("dsv41 load: weights {d:.0} ms ({d:.0} ms images, {d:.0} ms upload + digest), {d:.1} GiB; prepared {s}: {d} read ({d:.1} GiB in {d:.0} ms), {d} built, {d} written ({d:.0} ms)", .{ ms(std.Io.Clock.awake.now(io).toNanoseconds() - t_load), ms(t_build), ms(t_upload), @as(f64, @floatFromInt(m.weights.bytes)) / (1 << 30), c.root, c.stats.hits, @as(f64, @floatFromInt(c.stats.read_bytes)) / (1 << 30), ms(c.stats.read_ns), c.stats.misses, c.stats.written, ms(c.stats.write_ns) }) else std.log.info("dsv41 load: weights {d:.0} ms ({d:.0} ms images from the pack, {d:.0} ms upload + digest), {d:.1} GiB; TF_DSV41_PREPARED unset", .{ ms(std.Io.Clock.awake.now(io).toNanoseconds() - t_load), ms(t_build), ms(t_upload), @as(f64, @floatFromInt(m.weights.bytes)) / (1 << 30) });
+         if (m.cfg.tfq6_moe) {
+-            try m.kernels.loadTfq6Moe(gpa, io, &m.driver, pack_dir, m.cfg.layers, m.cfg.experts, m.cfg.hidden, m.cfg.expert_width, m.cfg.topk);
++            const tw = try @import("partition.zig").expertShare(&m.cfg, m.tcfg.rank, world);
++            try m.kernels.loadTfq6Moe(gpa, io, &m.driver, pack_dir, m.cfg.layers, m.cfg.experts, m.cfg.hidden, m.cfg.expert_width, tw.lo, tw.len, m.cfg.topk);
+         }
+         tr.step("weights", cuda.usage(false));
+         m.aot = try cuda.aot.Set.load(gpa, io, &m.driver, m.ctx.device, try std.fs.path.join(a, &.{ assets, asset_names.aot }));
+diff --git a/zig/src/families/deepseek_v41/kernels.zig b/zig/src/families/deepseek_v41/kernels.zig
+index be5f5bcfa..14d64276f 100644
+--- a/zig/src/families/deepseek_v41/kernels.zig
++++ b/zig/src/families/deepseek_v41/kernels.zig
+@@ -184,14 +184,15 @@ pub const Kernels = struct {
+         return .{ .f = &k.rel.?.f, .s = s };
+     }
+ 
+-    pub fn loadTfq6Moe(k: *Kernels, gpa: std.mem.Allocator, io: std.Io, d: *const cuda.Driver, pack_dir: []const u8, num_layers: u32, experts_count: u32, dims: u32, inter: u32, topk: u32) !void {
++    /// Every backbone layer's TFQ experts, whole (`len == inter`) or this rank's width [lo, lo + len) of each.
++    pub fn loadTfq6Moe(k: *Kernels, gpa: std.mem.Allocator, io: std.Io, d: *const cuda.Driver, pack_dir: []const u8, num_layers: u32, experts_count: u32, dims: u32, inter: u32, lo: u32, len: u32, topk: u32) !void {
+         if (k.tfq6_moe != null) return;
+         const t = try gpa.create(Tfq6Moe);
+         errdefer gpa.destroy(t);
+         t.gpa = gpa;
+         t.kernels = try cuda.tfq6.Kernels.load(d);
+         errdefer t.kernels.unload();
+-        try t.kernels.reserveMoe(4096 * @as(usize, topk) * (@as(usize, inter) + @as(usize, dims) / 2 + 256));
++        try t.kernels.reserveMoe(4096 * @as(usize, topk) * (@as(usize, len) + @as(usize, dims) / 2 + 256));
+         try t.kernels.reserveMoeBatch(4096 * @as(usize, topk));
+         t.owned = try gpa.alloc(cuda.tfq6.OwnedMoeLayer, num_layers);
+         errdefer gpa.free(t.owned);
+@@ -222,7 +223,11 @@ pub const Kernels = struct {
+             try readShardBatch(gpa, io, &slots, batch_paths[0..batch]);
+             for (0..batch) |bi| {
+                 const li = base_li + bi;
+-                t.owned[li] = try cuda.tfq6.uploadMoeBytesFullFast(gpa, d, pin.bytes, slots[bi].path, slots[bi].buf[0..slots[bi].len], experts_count, dims, inter);
++                const bytes = slots[bi].buf[0..slots[bi].len];
++                t.owned[li] = if (len == inter)
++                    try cuda.tfq6.uploadMoeBytesFullFast(gpa, d, pin.bytes, slots[bi].path, bytes, experts_count, dims, inter)
++                else
++                    try cuda.tfq6.moe_width.upload(gpa, d, slots[bi].path, bytes, experts_count, dims, inter, lo, len);
+                 t.layers[li] = t.owned[li].layer;
+                 total_bytes += t.owned[li].bytes;
+                 loaded += 1;
+@@ -233,7 +238,7 @@ pub const Kernels = struct {
+             }
+         }
+         const ms = @as(f64, @floatFromInt(std.Io.Clock.awake.now(io).toNanoseconds() - t0)) / 1e6;
+-        std.log.scoped(.dsv41).info("tfq moe: {d} layers uploaded ({d:.2} GiB, a8={any}) in {d:.0} ms", .{ num_layers, @as(f64, @floatFromInt(total_bytes)) / (1 << 30), if (num_layers > 0) t.layers[0].prefers_a8 else false, ms });
++        std.log.scoped(.dsv41).info("tfq moe: {d} layers uploaded, width {d}+{d} of {d} ({d:.2} GiB, a8={any}) in {d:.0} ms", .{ num_layers, lo, len, inter, @as(f64, @floatFromInt(total_bytes)) / (1 << 30), if (num_layers > 0) t.layers[0].prefers_a8 else false, ms });
+         k.tfq6_moe = t;
+     }
+ 
+diff --git a/zig/src/families/deepseek_v41/tfq6_moe_host_test.zig b/zig/src/families/deepseek_v41/tfq6_moe_host_test.zig
+index d95c97e29..47c0c0d40 100644
+--- a/zig/src/families/deepseek_v41/tfq6_moe_host_test.zig
++++ b/zig/src/families/deepseek_v41/tfq6_moe_host_test.zig
+@@ -10,7 +10,7 @@ const plan = @import("plan.zig");
+ const stage_release = @import("stage_release.zig");
+ const kr_ex = @import("dsv41_kernels").release.ex;
+ 
+-test "DeepSeek TFQ MoE: CUDA format gate admits world=1 TFQ MoE while preserving release refusals" {
++test "DeepSeek TFQ MoE: CUDA format gate admits world=1 and world=3 TFQ MoE while preserving release refusals" {
+     const a = testing.allocator;
+     var release = try Config.parse(a, @embedFile("fixtures/flash1017-config.json"));
+     try testing.expect(!release.tfq6_moe);
+@@ -21,7 +21,12 @@ test "DeepSeek TFQ MoE: CUDA format gate admits world=1 TFQ MoE while preserving
+     release.tfq6_moe = true;
+     try testing.expect(cuda_format.problem(&release, 1, false) == null);
+     try testing.expect(cuda_format.problem(&release, 1, true) == null);
+-    try testing.expectEqualStrings(cuda_format.release_world_problem, cuda_format.problem(&release, 2, true).?);
++    // world 3: every rank a 768-column share of every expert, the shared expert's cut, on TFQ's 128-column tiles
++    try testing.expect(cuda_format.problem(&release, 3, false) == null);
++    for (0..3) |r| try testing.expectEqual(@as(u32, 768), (try @import("partition.zig").expertShare(&release, r, 3)).len);
++    // world 4's 576 columns are off the grid; world 2 has no receipts yet
++    try testing.expect(!cuda_format.tfq6Cuts(&release, 4));
++    for ([_]u32{ 2, 4, 8 }) |w| try testing.expectEqualStrings(cuda_format.tfq6_world_problem, cuda_format.problem(&release, w, true).?);
+ }
+ 
+ test "DeepSeek TFQ MoE: backbone emits TFQ MoE call while non-backbone and off keep release MXFP4" {
+-- 
+2.53.0
+

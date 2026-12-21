@@ -1,0 +1,6 @@
+.git
+docs
+logs
+results
+scripts/local.sh
+*.part

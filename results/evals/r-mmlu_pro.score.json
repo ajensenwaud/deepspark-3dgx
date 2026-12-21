@@ -1,0 +1,76 @@
+{
+ "tag": "r",
+ "task": "mmlu_pro",
+ "n": 500,
+ "correct": 399,
+ "acc": 0.798,
+ "ci95": 0.0352,
+ "unparsed": 18,
+ "truncated": 30,
+ "gen_tokens": 189496,
+ "wall_s": 2753.4,
+ "by_category": {
+  "business": [
+   29,
+   33
+  ],
+  "law": [
+   30,
+   46
+  ],
+  "psychology": [
+   26,
+   31
+  ],
+  "biology": [
+   26,
+   30
+  ],
+  "chemistry": [
+   34,
+   40
+  ],
+  "history": [
+   11,
+   16
+  ],
+  "other": [
+   30,
+   43
+  ],
+  "health": [
+   27,
+   32
+  ],
+  "economics": [
+   27,
+   29
+  ],
+  "math": [
+   53,
+   68
+  ],
+  "physics": [
+   48,
+   56
+  ],
+  "computer science": [
+   11,
+   12
+  ],
+  "philosophy": [
+   18,
+   23
+  ],
+  "engineering": [
+   29,
+   41
+  ]
+ },
+ "settings": {
+  "thinking": "off",
+  "temperature": 0,
+  "max_tokens": 1536,
+  "concurrency": 4
+ }
+}

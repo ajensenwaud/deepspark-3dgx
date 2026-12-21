@@ -1,0 +1,145 @@
+{
+ "settings": {
+  "mode": "needle",
+  "base_url": "http://127.0.0.1:8888",
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "context": 1048576,
+  "fractions": [
+   0.5,
+   1.0
+  ],
+  "streams": 1,
+  "depths": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "chars_per_token": 3.837161231051906,
+  "reserve": 1024,
+  "fill": 0.95,
+  "tokens": 128,
+  "thinking": false,
+  "extra_body": {},
+  "time": "2026-12-21T23:07:00"
+ },
+ "calibration": {
+  "nominal_tokens": 8192,
+  "total": 3,
+  "found": 3,
+  "needles": [
+   {
+    "vault": "bridge",
+    "code": "9XE-PZE-MDN",
+    "depth": 0.1,
+    "found": true
+   },
+   {
+    "vault": "west",
+    "code": "YE4-ZYV-P7B",
+    "depth": 0.5,
+    "found": true
+   },
+   {
+    "vault": "cellar",
+    "code": "QZ8-56Z-P5D",
+    "depth": 0.9,
+    "found": true
+   }
+  ],
+  "t_start": 213339.316671816,
+  "prompt_tokens": 8708,
+  "cached_tokens": 0,
+  "completion_tokens": 34,
+  "ttft_s": 3.912391504010884,
+  "decode_tps": 42.8664420358956,
+  "prefill_tps": 2225.748622312665,
+  "finish_reason": "stop",
+  "t_end": 213343.998980442,
+  "wall_s": 4.682308626011945,
+  "reply": "bridge: 9XE-PZE-MDN\nwest: YE4-ZYV-P7B\ncellar: QZ8-56Z-P5D",
+  "chars_per_token": 3.837161231051906
+ },
+ "summary": {
+  "verdict": "PASS",
+  "reason": "every code found",
+  "found": 6,
+  "total": 6,
+  "failed": 0,
+  "max_prompt_tokens": 995465,
+  "ttft_s_max": 770.0813947980059,
+  "decode_tps_median": 39.16752123128728,
+  "all_outstanding_together": null
+ },
+ "rows": [
+  {
+   "nominal_tokens": 524288.0,
+   "total": 3,
+   "found": 3,
+   "needles": [
+    {
+     "vault": "chapel",
+     "code": "5ZZ-GH2-77M",
+     "depth": 0.1,
+     "found": true
+    },
+    {
+     "vault": "mill",
+     "code": "SGJ-K8J-9UG",
+     "depth": 0.5,
+     "found": true
+    },
+    {
+     "vault": "cellar",
+     "code": "F4D-5EF-XNY",
+     "depth": 0.9,
+     "found": true
+    }
+   ],
+   "prompt_tokens": 496907,
+   "cached_tokens": 0,
+   "completion_tokens": 36,
+   "ttft_s": 293.81712194299325,
+   "decode_tps": 36.1002991402682,
+   "prefill_tps": 1691.2118555718835,
+   "finish_reason": "stop",
+   "wall_s": 294.78677440300817,
+   "reply": "chapel: 5ZZ-GH2-77M\nmill: SGJ-K8J-9UG\ncellar: F4D-5EF-XNY",
+   "fraction": 0.5
+  },
+  {
+   "nominal_tokens": 1048576.0,
+   "total": 3,
+   "found": 3,
+   "needles": [
+    {
+     "vault": "north",
+     "code": "VDP-H8F-692",
+     "depth": 0.1,
+     "found": true
+    },
+    {
+     "vault": "east",
+     "code": "NF2-KYZ-MMA",
+     "depth": 0.5,
+     "found": true
+    },
+    {
+     "vault": "forge",
+     "code": "5UV-ETX-HUM",
+     "depth": 0.9,
+     "found": true
+    }
+   ],
+   "prompt_tokens": 995465,
+   "cached_tokens": 0,
+   "completion_tokens": 32,
+   "ttft_s": 770.0813947980059,
+   "decode_tps": 42.234743322306365,
+   "prefill_tps": 1292.6750428259766,
+   "finish_reason": "stop",
+   "wall_s": 770.8160605389858,
+   "reply": "north: VDP-H8F-692\neast: NF2-KYZ-MMA\nforge: 5UV-ETX-HUM",
+   "fraction": 1.0
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+AGENTS.md export-ignore
+PLAN.md export-ignore
+docs/** export-ignore
+*.sh text eol=lf
+*.patch -text
+tools/g1/** export-ignore
+results/a0/** export-ignore
+results/**/transport.txt export-ignore
+results/evals/*.jsonl export-ignore
+results/evals/items-*.json export-ignore

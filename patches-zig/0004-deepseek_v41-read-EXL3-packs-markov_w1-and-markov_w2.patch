@@ -1,0 +1,40 @@
+From 7a7ad2a74d0811fc5b95605f8510fc540f5a142f Mon Sep 17 00:00:00 2001
+From: Anders Jensen-Waud <ajensenwaud@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 07:20:13 +1100
+Subject: [PATCH] deepseek_v41: read EXL3 packs' markov_w1 and markov_w2 on
+ CUDA
+
+---
+ zig/src/families/deepseek_v41/plan.zig | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/zig/src/families/deepseek_v41/plan.zig b/zig/src/families/deepseek_v41/plan.zig
+index 77f778839..76acf5f35 100644
+--- a/zig/src/families/deepseek_v41/plan.zig
++++ b/zig/src/families/deepseek_v41/plan.zig
+@@ -337,6 +337,13 @@ pub const Builder = struct {
+         return null;
+     }
+ 
++    /// EXL3 packs name the Markov tables markov_w1 / markov_w2, as the Metal loader accepts.
++    fn markovAlias(stem: []const u8) []const u8 {
++        if (std.mem.eql(u8, stem, "markov_head.embed")) return "markov_head.markov_w1";
++        if (std.mem.eql(u8, stem, "markov_head.head")) return "markov_head.markov_w2";
++        return stem;
++    }
++
+     fn dspark(b: *Builder) !?Dspark {
+         if (b.c.mtp_layers == 0) return null;
+         var fb: [160]u8 = undefined;
+@@ -346,7 +353,7 @@ pub const Builder = struct {
+         const natives = try b.a.alloc(NativePlan, specs.len);
+         for (specs.items(), natives) |s, *v| {
+             const stem = s.suffix[0 .. s.suffix.len - ".weight".len];
+-            const base = (try b.findDspark(stem, &fb)) orelse {
++            const base = (try b.findDspark(stem, &fb)) orelse (try b.findDspark(markovAlias(stem), &fb)) orelse {
+                 if (!quiet) log.warn("no mtp block holds {s}", .{stem});
+                 return error.MissingTensor;
+             };
+-- 
+2.53.0
+

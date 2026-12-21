@@ -1,0 +1,30 @@
+From 6c0a57156efba13d9ced050bb73ab5c13e54f10b Mon Sep 17 00:00:00 2001
+From: Anders Jensen-Waud <ajensenwaud@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 22:14:38 +1100
+Subject: [PATCH 3/3] deepseek_v41: leave the EXL3 packs' compressor.ape
+ unclaimed
+
+- 1214 EXL3 packs from exllamav3 carry layers.N.attn.compressor.ape; the vendor forward does not read it
+- Without this the loader refuses those packs with UnclaimedTensor
+
+(cherry picked from commit 6b9aa2b8119304f7aa33d7aa0ebe1aea196cd9c4)
+---
+ zig/src/families/deepseek_v41/names.zig | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/zig/src/families/deepseek_v41/names.zig b/zig/src/families/deepseek_v41/names.zig
+index 23dd4e538..6cb3b431a 100644
+--- a/zig/src/families/deepseek_v41/names.zig
++++ b/zig/src/families/deepseek_v41/names.zig
+@@ -260,6 +260,8 @@ pub const dspark_main_proj = "main_proj";
+ pub fn ignored(name: []const u8, has: anytype) bool {
+     for ([_][]const u8{ "vision.", "aligner.", "image_" }) |p| if (std.mem.startsWith(u8, name, p)) return true;
+     if (std.mem.endsWith(u8, name, ".ffn.gate.bias_vl")) return true;
++    // exllamav3 writes a compressor position table the vendor forward never reads
++    if (std.mem.endsWith(u8, name, ".attn.compressor.ape")) return true;
+     if (std.mem.endsWith(u8, name, ".weight")) {
+         var buf: [256]u8 = undefined;
+         const base = name[0 .. name.len - ".weight".len];
+-- 
+2.53.0
+

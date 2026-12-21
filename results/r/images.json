@@ -1,0 +1,38 @@
+{
+ "model": "DeepSeek-V4.1-Flash-1214",
+ "rows": [
+  {
+   "check": "image PNG",
+   "reply": "The circle is red, and the square is blue.",
+   "pass": true
+  },
+  {
+   "check": "image JPEG",
+   "reply": "The circle is red, and the square is blue.",
+   "pass": true
+  },
+  {
+   "check": "image WEBP",
+   "reply": "The circle is red, and the square is blue.",
+   "pass": true
+  },
+  {
+   "check": "text code",
+   "sha": "5514b3eb80d11860",
+   "ref": "5514b3eb80d11860",
+   "pass": true
+  },
+  {
+   "check": "text prose",
+   "sha": "ed68569182f57700",
+   "ref": "ed68569182f57700",
+   "pass": true
+  },
+  {
+   "check": "text agent",
+   "sha": "f48ab6cedd541e59",
+   "ref": "f48ab6cedd541e59",
+   "pass": true
+  }
+ ]
+}
