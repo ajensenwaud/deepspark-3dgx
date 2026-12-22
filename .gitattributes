@@ -5,6 +5,7 @@ docs/** export-ignore
 *.patch -text
 tools/g1/** export-ignore
 results/a0/** export-ignore
+results/fresh-install/** export-ignore
 results/**/transport.txt export-ignore
 results/evals/*.jsonl export-ignore
 results/evals/items-*.json export-ignore

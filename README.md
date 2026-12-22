@@ -12,7 +12,8 @@ What you need:
 - Three GB10 DGX Sparks, each joined to the other two by a CX7 cable (a ring, no switch)
 - Docker with the NVIDIA runtime on all three
 - SSH from the head to the other two
-- About 300 GB free disk on each Spark, plus 205 GB more on the one that packs the Engram tables
+- About 300 GB free disk on each Spark, and about 630 GB on the one that packs the Engram tables (`ENGRAM_RANK`);
+  its download and the other Sparks' rows can be deleted once the server runs
 
 Ports: 8888 (API, on the head), 29630 (between the Sparks).
 
