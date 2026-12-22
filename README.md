@@ -1,10 +1,9 @@
 # DeepSpark: DeepSeek-V4.1-Flash-1214 on 3x DGX Spark (GB10) with TensorFold
 
 DeepSeek's V4.1-Flash-1214 (mixture of experts, 384 experts with six active a token, plus Engram n-gram tables) served
-across three DGX Sparks with tensor parallelism, from our own TFQ6 pack, on TensorFold main, with the model's own
-DSpark drafter.
+across three DGX Sparks with tensor parallelism, from a TFQ6 quant, on TensorFold, using DSpark as the drafter.
 
-Key settings: routed experts at 2.5 bits, 1M context window, drafter on, images on.
+Default settings: experts at 2.5 bpw, 1M context window, drafter on, images on.
 
 ## Running it
 
@@ -13,8 +12,7 @@ What you need:
 - Docker with the NVIDIA runtime on all three
 - SSH from the head to the other two
 - About 300 GB free disk on each Spark, and about 630 GB on the one that packs the Engram tables (`ENGRAM_RANK`);
-  its download and the other Sparks' rows can be deleted once the server runs
-
+  
 Ports: 8888 (API, on the head), 29630 (between the Sparks).
 
 Set `RANK_HOSTS`, `ENGRAM_RANK` and `BOOT_IF` in `scripts/local.sh` (copy `scripts/local.sh.example`).
@@ -27,7 +25,7 @@ scripts/prepare.sh        # the image (TensorFold 49ed677c + patches-zig/), asse
 ./stop.sh
 ```
 
-The model: [ajensenwaud/DeepSeek-V4.1-Flash-1214-TFQ6](https://huggingface.co/ajensenwaud/DeepSeek-V4.1-Flash-1214-TFQ6).
+Link to the weights: [ajensenwaud/DeepSeek-V4.1-Flash-1214-TFQ6](https://huggingface.co/ajensenwaud/DeepSeek-V4.1-Flash-1214-TFQ6).
 
 Settings in `scripts/config.sh` (override in `scripts/local.sh`): `CONTEXT` (1,048,576), `PARALLEL` (4 conversations
 sharing the window), `DRAFTS=1|0`, `THINKING=1|0`, `IMAGES=1|0`. The API listens on the head only; set `HOST` and `API_KEY_FILE` to
@@ -37,11 +35,11 @@ serve your network.
 
 | | |
 |---|---|
-| Size | 190 GB, about 60 GiB of weights on each Spark |
-| Routed experts | 2.5 bits (TFQ6), each expert split three ways by width |
+| Size | 190 GB, ~60 GiB of weights on each Spark |
+| Routed experts | 2.5 bits (TensorFold-native TFQ6), each expert split three ways by width |
 | Attention, shared experts, other dense layers | FP8 as released by DeepSeek |
 | Head, vision tower | BF16 as released; images run through a small vision process beside the head's engine |
-| Engram tables | FP8 as released, read by row from each Spark's SSD (63 GiB a Spark) |
+| Engram tables | FP8 as released, read by row from each Spark's SSD (63 GiB per Spark) |
 | Drafter | DeepSeek's DSpark blocks, as released |
 
 ## Quality
@@ -93,7 +91,7 @@ Performance varies for cold long prompts.
 Thanks to DeepSeek for V4.1-Flash-1214 and its DSpark drafter; Ash Hart ([@ashxhart](https://x.com/ashxhart)) for
 [TensorFold](https://github.com/ashhart/TensorFold) and TFQ; Christopher Maher ([Defilan](https://github.com/Defilan))
 for three-rank serving (patch 0001, TensorFold #5540); Mia AI Lab for the float Engram projection (patch 0002), the
-TensorFold CUDA base image, and image input (her CUDA vision patches and vision sidecar, Apache-2.0); jayleaton for the
+TensorFold CUDA base image, and image input (CUDA vision patches and vision sidecar, Apache-2.0); jayleaton for the
 DeepSeek-V4.1 asset generators. Evaluation data: GSM8K (MIT), MMLU-Pro (MIT). Full list in `CREDITS.md`.
 
 Recipe code: BSD 3-Clause. `patches-zig/` keep TensorFold's Apache-2.0; `tools/vision/` keeps Mia AI Lab's Apache-2.0.
