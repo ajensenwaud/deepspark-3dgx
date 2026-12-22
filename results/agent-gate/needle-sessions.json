@@ -1,0 +1,145 @@
+{
+ "settings": {
+  "mode": "needle",
+  "base_url": "http://127.0.0.1:8888",
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "context": 1048576,
+  "fractions": [
+   0.45,
+   1.0
+  ],
+  "streams": 1,
+  "depths": [
+   0.1,
+   0.5,
+   0.9
+  ],
+  "chars_per_token": 3.840194264569843,
+  "reserve": 1024,
+  "fill": 0.95,
+  "tokens": 128,
+  "thinking": false,
+  "extra_body": {},
+  "time": "2026-12-22T17:42:11"
+ },
+ "calibration": {
+  "nominal_tokens": 8192,
+  "total": 3,
+  "found": 3,
+  "needles": [
+   {
+    "vault": "tower",
+    "code": "Q8E-M9P-QY6",
+    "depth": 0.1,
+    "found": true
+   },
+   {
+    "vault": "granary",
+    "code": "THN-J2B-2D6",
+    "depth": 0.5,
+    "found": true
+   },
+   {
+    "vault": "harbour",
+    "code": "AP2-2TS-TQC",
+    "depth": 0.9,
+    "found": true
+   }
+  ],
+  "t_start": 280250.272506756,
+  "prompt_tokens": 8648,
+  "cached_tokens": 0,
+  "completion_tokens": 38,
+  "ttft_s": 3.9486117800115608,
+  "decode_tps": 50.922022631471854,
+  "prefill_tps": 2190.136808023877,
+  "finish_reason": "stop",
+  "t_end": 280254.947811315,
+  "wall_s": 4.675304559001233,
+  "reply": "tower: Q8E-M9P-QY6\ngranary: THN-J2B-2D6\nharbour: AP2-2TS-TQC",
+  "chars_per_token": 3.840194264569843
+ },
+ "summary": {
+  "verdict": "PASS",
+  "reason": "every code found",
+  "found": 6,
+  "total": 6,
+  "failed": 0,
+  "max_prompt_tokens": 996562,
+  "ttft_s_max": 773.2481142710312,
+  "decode_tps_median": 50.31772258831796,
+  "all_outstanding_together": null
+ },
+ "rows": [
+  {
+   "nominal_tokens": 471859.2,
+   "total": 3,
+   "found": 3,
+   "needles": [
+    {
+     "vault": "chapel",
+     "code": "ZQ8-7UK-R7U",
+     "depth": 0.1,
+     "found": true
+    },
+    {
+     "vault": "tower",
+     "code": "J6D-RHJ-F47",
+     "depth": 0.5,
+     "found": true
+    },
+    {
+     "vault": "orchard",
+     "code": "8PB-S8P-3FU",
+     "depth": 0.9,
+     "found": true
+    }
+   ],
+   "prompt_tokens": 447095,
+   "cached_tokens": 0,
+   "completion_tokens": 37,
+   "ttft_s": 256.48115255503217,
+   "decode_tps": 48.19779481972656,
+   "prefill_tps": 1743.1885171526144,
+   "finish_reason": "stop",
+   "wall_s": 257.2282107259962,
+   "reply": "chapel: ZQ8-7UK-R7U\ntower: J6D-RHJ-F47\norchard: 8PB-S8P-3FU",
+   "fraction": 0.45
+  },
+  {
+   "nominal_tokens": 1048576.0,
+   "total": 3,
+   "found": 3,
+   "needles": [
+    {
+     "vault": "chapel",
+     "code": "9E2-RJB-BP8",
+     "depth": 0.1,
+     "found": true
+    },
+    {
+     "vault": "tower",
+     "code": "W3T-T7U-9AF",
+     "depth": 0.5,
+     "found": true
+    },
+    {
+     "vault": "quarry",
+     "code": "738-3Q3-HQ9",
+     "depth": 0.9,
+     "found": true
+    }
+   ],
+   "prompt_tokens": 996562,
+   "cached_tokens": 0,
+   "completion_tokens": 39,
+   "ttft_s": 773.2481142710312,
+   "decode_tps": 52.437650356909366,
+   "prefill_tps": 1288.7997805717182,
+   "finish_reason": "stop",
+   "wall_s": 774.1195744610159,
+   "reply": "chapel: 9E2-RJB-BP8\ntower: W3T-T7U-9AF\nquarry: 738-3Q3-HQ9",
+   "fraction": 1.0
+  }
+ ]
+}

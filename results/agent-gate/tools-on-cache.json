@@ -1,0 +1,752 @@
+{
+ "controls": {
+  "string-int": true,
+  "dropped-parallel": true,
+  "id-reuse": true,
+  "stop-token-leak": true,
+  "think-in-args": true,
+  "call-in-reasoning": true,
+  "good-passes": true
+ },
+ "checks": [
+  {
+   "check": "no-markup-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content holds []",
+   "probe": "single-whole"
+  },
+  {
+   "check": "no-call-in-reasoning",
+   "ok": true,
+   "level": "PASS",
+   "detail": "call markup inside reasoning, no tool_calls returned",
+   "probe": "single-whole"
+  },
+  {
+   "check": "args-json-object",
+   "ok": true,
+   "level": "PASS",
+   "detail": "read_file arguments: '{\"path\":\"src/app.py\",\"start_line\":10,\"end_line\":20}'",
+   "probe": "single-whole"
+  },
+  {
+   "check": "no-reasoning-in-args",
+   "ok": true,
+   "level": "PASS",
+   "detail": "read_file arguments hold []",
+   "probe": "single-whole"
+  },
+  {
+   "check": "finish-reason-tool_calls",
+   "ok": true,
+   "level": "PASS",
+   "detail": "finish_reason='tool_calls' with calls present",
+   "probe": "single-whole"
+  },
+  {
+   "check": "no-tool-name-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content mentions []",
+   "probe": "single-whole"
+  },
+  {
+   "check": "single:one-call",
+   "ok": true,
+   "level": "PASS",
+   "detail": "1 calls",
+   "probe": "single-whole"
+  },
+  {
+   "check": "single:path",
+   "ok": true,
+   "level": "PASS",
+   "detail": "path='src/app.py', want 'src/app.py'",
+   "probe": "single-whole"
+  },
+  {
+   "check": "single:int-types",
+   "ok": true,
+   "level": "PASS",
+   "detail": "start_line=10 end_line=20 must be JSON integers",
+   "probe": "single-whole"
+  },
+  {
+   "check": "single:values",
+   "ok": true,
+   "level": "PASS",
+   "detail": "want 10..20, got 10..20",
+   "probe": "single-whole"
+  },
+  {
+   "check": "no-markup-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content holds []",
+   "probe": "parallel-whole"
+  },
+  {
+   "check": "no-call-in-reasoning",
+   "ok": true,
+   "level": "PASS",
+   "detail": "call markup inside reasoning, no tool_calls returned",
+   "probe": "parallel-whole"
+  },
+  {
+   "check": "args-json-object",
+   "ok": true,
+   "level": "PASS",
+   "detail": "get_weather arguments: '{\"city\":\"Paris\"}'",
+   "probe": "parallel-whole"
+  },
+  {
+   "check": "no-reasoning-in-args",
+   "ok": true,
+   "level": "PASS",
+   "detail": "get_weather arguments hold []",
+   "probe": "parallel-whole"
+  },
+  {
+   "check": "args-json-object",
+   "ok": true,
+   "level": "PASS",
+   "detail": "get_weather arguments: '{\"city\":\"Tokyo\"}'",
+   "probe": "parallel-whole"
+  },
+  {
+   "check": "no-reasoning-in-args",
+   "ok": true,
+   "level": "PASS",
+   "detail": "get_weather arguments hold []",
+   "probe": "parallel-whole"
+  },
+  {
+   "check": "finish-reason-tool_calls",
+   "ok": true,
+   "level": "PASS",
+   "detail": "finish_reason='tool_calls' with calls present",
+   "probe": "parallel-whole"
+  },
+  {
+   "check": "no-tool-name-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content mentions []",
+   "probe": "parallel-whole"
+  },
+  {
+   "check": "parallel:two-calls",
+   "ok": true,
+   "level": "PASS",
+   "detail": "2 get_weather calls",
+   "probe": "parallel-whole"
+  },
+  {
+   "check": "parallel:cities",
+   "ok": true,
+   "level": "PASS",
+   "detail": "cities=['paris', 'tokyo']",
+   "probe": "parallel-whole"
+  },
+  {
+   "check": "parallel:distinct-ids",
+   "ok": true,
+   "level": "PASS",
+   "detail": "ids=['call_6764a0de5fdfbf20d8206949', 'call_84d447dbccf4db497a0292b8']",
+   "probe": "parallel-whole"
+  },
+  {
+   "check": "no-markup-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content holds []",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "no-call-in-reasoning",
+   "ok": true,
+   "level": "PASS",
+   "detail": "call markup inside reasoning, no tool_calls returned",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "args-json-object",
+   "ok": true,
+   "level": "PASS",
+   "detail": "read_file arguments: '{\"path\":\"src/main.py\",\"start_line\":10,\"end_line\":20}'",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "no-reasoning-in-args",
+   "ok": true,
+   "level": "PASS",
+   "detail": "read_file arguments hold []",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "finish-reason-tool_calls",
+   "ok": true,
+   "level": "PASS",
+   "detail": "finish_reason='tool_calls' with calls present",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "no-tool-name-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content mentions []",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "roundtrip:turn1:one-call",
+   "ok": true,
+   "level": "PASS",
+   "detail": "1 calls",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "roundtrip:turn1:path",
+   "ok": true,
+   "level": "PASS",
+   "detail": "path='src/app.py', want 'src/app.py'",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "roundtrip:turn1:int-types",
+   "ok": true,
+   "level": "PASS",
+   "detail": "start_line=10 end_line=20 must be JSON integers",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "roundtrip:turn1:values",
+   "ok": true,
+   "level": "PASS",
+   "detail": "want 10..20, got 10..20",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "roundtrip:retry-fixed-path",
+   "ok": true,
+   "level": "PASS",
+   "detail": "turn 2 calls=[('read_file', '{\"path\":\"src/main.py\",\"start_line\":10,\"end_line\":20}')]",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "roundtrip:ids-differ-across-turns",
+   "ok": true,
+   "level": "PASS",
+   "detail": "turn 1 id 'call_f255e04a469c37edc15bba5d', turn 2 id 'call_d2ac020eea5b83bd9224b25a'",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "roundtrip:final-answer",
+   "ok": true,
+   "level": "PASS",
+   "detail": "turn 3 finish='stop' calls=0 content=\"`src/app.py` doesn't exist \u2014 the tool suggested `src/main.py`, so I read lines 1\"",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "no-markup-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content holds []",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "no-call-in-reasoning",
+   "ok": true,
+   "level": "PASS",
+   "detail": "call markup inside reasoning, no tool_calls returned",
+   "probe": "roundtrip-whole"
+  },
+  {
+   "check": "no-markup-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content holds []",
+   "probe": "single-stream"
+  },
+  {
+   "check": "no-call-in-reasoning",
+   "ok": true,
+   "level": "PASS",
+   "detail": "call markup inside reasoning, no tool_calls returned",
+   "probe": "single-stream"
+  },
+  {
+   "check": "args-json-object",
+   "ok": true,
+   "level": "PASS",
+   "detail": "read_file arguments: '{\"path\":\"src/app.py\",\"start_line\":10,\"end_line\":20}'",
+   "probe": "single-stream"
+  },
+  {
+   "check": "no-reasoning-in-args",
+   "ok": true,
+   "level": "PASS",
+   "detail": "read_file arguments hold []",
+   "probe": "single-stream"
+  },
+  {
+   "check": "finish-reason-tool_calls",
+   "ok": true,
+   "level": "PASS",
+   "detail": "finish_reason='tool_calls' with calls present",
+   "probe": "single-stream"
+  },
+  {
+   "check": "no-tool-name-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content mentions []",
+   "probe": "single-stream"
+  },
+  {
+   "check": "single:one-call",
+   "ok": true,
+   "level": "PASS",
+   "detail": "1 calls",
+   "probe": "single-stream"
+  },
+  {
+   "check": "single:path",
+   "ok": true,
+   "level": "PASS",
+   "detail": "path='src/app.py', want 'src/app.py'",
+   "probe": "single-stream"
+  },
+  {
+   "check": "single:int-types",
+   "ok": true,
+   "level": "PASS",
+   "detail": "start_line=10 end_line=20 must be JSON integers",
+   "probe": "single-stream"
+  },
+  {
+   "check": "single:values",
+   "ok": true,
+   "level": "PASS",
+   "detail": "want 10..20, got 10..20",
+   "probe": "single-stream"
+  },
+  {
+   "check": "no-markup-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content holds []",
+   "probe": "parallel-stream"
+  },
+  {
+   "check": "no-call-in-reasoning",
+   "ok": true,
+   "level": "PASS",
+   "detail": "call markup inside reasoning, no tool_calls returned",
+   "probe": "parallel-stream"
+  },
+  {
+   "check": "args-json-object",
+   "ok": true,
+   "level": "PASS",
+   "detail": "get_weather arguments: '{\"city\":\"Paris\"}'",
+   "probe": "parallel-stream"
+  },
+  {
+   "check": "no-reasoning-in-args",
+   "ok": true,
+   "level": "PASS",
+   "detail": "get_weather arguments hold []",
+   "probe": "parallel-stream"
+  },
+  {
+   "check": "args-json-object",
+   "ok": true,
+   "level": "PASS",
+   "detail": "get_weather arguments: '{\"city\":\"Tokyo\"}'",
+   "probe": "parallel-stream"
+  },
+  {
+   "check": "no-reasoning-in-args",
+   "ok": true,
+   "level": "PASS",
+   "detail": "get_weather arguments hold []",
+   "probe": "parallel-stream"
+  },
+  {
+   "check": "finish-reason-tool_calls",
+   "ok": true,
+   "level": "PASS",
+   "detail": "finish_reason='tool_calls' with calls present",
+   "probe": "parallel-stream"
+  },
+  {
+   "check": "no-tool-name-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content mentions []",
+   "probe": "parallel-stream"
+  },
+  {
+   "check": "parallel:two-calls",
+   "ok": true,
+   "level": "PASS",
+   "detail": "2 get_weather calls",
+   "probe": "parallel-stream"
+  },
+  {
+   "check": "parallel:cities",
+   "ok": true,
+   "level": "PASS",
+   "detail": "cities=['paris', 'tokyo']",
+   "probe": "parallel-stream"
+  },
+  {
+   "check": "parallel:distinct-ids",
+   "ok": true,
+   "level": "PASS",
+   "detail": "ids=['call_707544cec5ba46a2df046f96', 'call_5b5576e9bcd5783f98a28dea']",
+   "probe": "parallel-stream"
+  },
+  {
+   "check": "no-markup-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content holds []",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "no-call-in-reasoning",
+   "ok": true,
+   "level": "PASS",
+   "detail": "call markup inside reasoning, no tool_calls returned",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "args-json-object",
+   "ok": true,
+   "level": "PASS",
+   "detail": "read_file arguments: '{\"path\":\"src/main.py\",\"start_line\":10,\"end_line\":20}'",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "no-reasoning-in-args",
+   "ok": true,
+   "level": "PASS",
+   "detail": "read_file arguments hold []",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "finish-reason-tool_calls",
+   "ok": true,
+   "level": "PASS",
+   "detail": "finish_reason='tool_calls' with calls present",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "no-tool-name-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content mentions []",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "roundtrip:turn1:one-call",
+   "ok": true,
+   "level": "PASS",
+   "detail": "1 calls",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "roundtrip:turn1:path",
+   "ok": true,
+   "level": "PASS",
+   "detail": "path='src/app.py', want 'src/app.py'",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "roundtrip:turn1:int-types",
+   "ok": true,
+   "level": "PASS",
+   "detail": "start_line=10 end_line=20 must be JSON integers",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "roundtrip:turn1:values",
+   "ok": true,
+   "level": "PASS",
+   "detail": "want 10..20, got 10..20",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "roundtrip:retry-fixed-path",
+   "ok": true,
+   "level": "PASS",
+   "detail": "turn 2 calls=[('read_file', '{\"path\":\"src/main.py\",\"start_line\":10,\"end_line\":20}')]",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "roundtrip:ids-differ-across-turns",
+   "ok": true,
+   "level": "PASS",
+   "detail": "turn 1 id 'call_fe9d1759f31547ad7eebfd26', turn 2 id 'call_d55764ec2e228a0c5655aca2'",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "roundtrip:final-answer",
+   "ok": true,
+   "level": "PASS",
+   "detail": "turn 3 finish='stop' calls=0 content=\"`src/app.py` doesn't exist \u2014 the tool reported that the entry point is `src/main\"",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "no-markup-in-content",
+   "ok": true,
+   "level": "PASS",
+   "detail": "content holds []",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "no-call-in-reasoning",
+   "ok": true,
+   "level": "PASS",
+   "detail": "call markup inside reasoning, no tool_calls returned",
+   "probe": "roundtrip-stream"
+  },
+  {
+   "check": "ids-unique-across-replies",
+   "ok": true,
+   "level": "PASS",
+   "detail": "repeated or missing ids: [None] (per-reply numbering confuses agents' history)",
+   "probe": "all"
+  }
+ ],
+ "replies": {
+  "whole": {
+   "single": {
+    "content": "",
+    "reasoning": "Let me read the file.",
+    "tool_calls": [
+     {
+      "id": "call_f255e04a469c37edc15bba5d",
+      "name": "read_file",
+      "arguments": "{\"path\":\"src/app.py\",\"start_line\":10,\"end_line\":20}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": {
+     "prompt_tokens": 409,
+     "completion_tokens": 81,
+     "total_tokens": 490,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 7
+     }
+    },
+    "timings": null,
+    "ttft_s": null,
+    "wall_s": 2.457,
+    "error": null
+   },
+   "parallel": {
+    "content": "",
+    "reasoning": "The user asks to call get_weather for Paris and Tokyo, both in one reply. So I make two independent calls in the same block.",
+    "tool_calls": [
+     {
+      "id": "call_6764a0de5fdfbf20d8206949",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     {
+      "id": "call_84d447dbccf4db497a0292b8",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Tokyo\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": {
+     "prompt_tokens": 344,
+     "completion_tokens": 98,
+     "total_tokens": 442,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 30
+     }
+    },
+    "timings": null,
+    "ttft_s": null,
+    "wall_s": 3.068,
+    "error": null
+   },
+   "roundtrip": [
+    {
+     "content": "",
+     "reasoning": "The tool reported an error and suggested the path src/main.py. Retry with that path.",
+     "tool_calls": [
+      {
+       "id": "call_d2ac020eea5b83bd9224b25a",
+       "name": "read_file",
+       "arguments": "{\"path\":\"src/main.py\",\"start_line\":10,\"end_line\":20}"
+      }
+     ],
+     "finish_reason": "tool_calls",
+     "usage": {
+      "prompt_tokens": 517,
+      "completion_tokens": 94,
+      "total_tokens": 611,
+      "prompt_tokens_details": {
+       "cached_tokens": 400
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 20
+      }
+     },
+     "timings": null,
+     "ttft_s": null,
+     "wall_s": 2.532,
+     "error": null
+    },
+    {
+     "content": "`src/app.py` doesn't exist \u2014 the tool suggested `src/main.py`, so I read lines 10\u201320 there. That file ends at line 15, so here's everything in the requested range:\n\n```python\n10: def main():\n11:     config = load()\n12:     run(config)\n13: \n14: if __name__ == '__main__':\n15:     main()\n```\n\nLines 16\u201320 don't exist in `src/main.py`.",
+     "reasoning": "The file only has 15 lines. Report.",
+     "tool_calls": [],
+     "finish_reason": "stop",
+     "usage": {
+      "prompt_tokens": 638,
+      "completion_tokens": 110,
+      "total_tokens": 748,
+      "prompt_tokens_details": {
+       "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 11
+      }
+     },
+     "timings": null,
+     "ttft_s": null,
+     "wall_s": 3.639,
+     "error": null
+    }
+   ]
+  },
+  "stream": {
+   "single": {
+    "content": "",
+    "reasoning": "We need read file lines 10-20 of src/app.py in workspace B. Tool read_file. Let's call.",
+    "tool_calls": [
+     {
+      "id": "call_fe9d1759f31547ad7eebfd26",
+      "name": "read_file",
+      "arguments": "{\"path\":\"src/app.py\",\"start_line\":10,\"end_line\":20}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": {
+     "prompt_tokens": 409,
+     "completion_tokens": 100,
+     "total_tokens": 509,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 26
+     }
+    },
+    "timings": null,
+    "ttft_s": null,
+    "wall_s": 2.84,
+    "error": null
+   },
+   "parallel": {
+    "content": "",
+    "reasoning": "We need answer? Need make tool calls both in one reply. No text maybe. Call get_weather Paris and Tokyo.",
+    "tool_calls": [
+     {
+      "id": "call_707544cec5ba46a2df046f96",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     {
+      "id": "call_5b5576e9bcd5783f98a28dea",
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Tokyo\"}"
+     }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": {
+     "prompt_tokens": 344,
+     "completion_tokens": 94,
+     "total_tokens": 438,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 26
+     }
+    },
+    "timings": null,
+    "ttft_s": null,
+    "wall_s": 2.836,
+    "error": null
+   },
+   "roundtrip": [
+    {
+     "content": "",
+     "reasoning": "The tool reported an error suggesting src/main.py. Retry with that path, lines 10-20.",
+     "tool_calls": [
+      {
+       "id": "call_d55764ec2e228a0c5655aca2",
+       "name": "read_file",
+       "arguments": "{\"path\":\"src/main.py\",\"start_line\":10,\"end_line\":20}"
+      }
+     ],
+     "finish_reason": "tool_calls",
+     "usage": {
+      "prompt_tokens": 517,
+      "completion_tokens": 97,
+      "total_tokens": 614,
+      "prompt_tokens_details": {
+       "cached_tokens": 400
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 23
+      }
+     },
+     "timings": null,
+     "ttft_s": null,
+     "wall_s": 2.503,
+     "error": null
+    },
+    {
+     "content": "`src/app.py` doesn't exist \u2014 the tool reported that the entry point is `src/main.py`, so I retried with that path. Here are lines 10\u201315 (the file ends at line 15, so lines 16\u201320 don't exist):\n\n```python\n10: def main():\n11:     config = load()\n12:     run(config)\n13: \n14: if __name__ == '__main__':\n15:     main()\n```",
+     "reasoning": "The file has fewer than 20 lines; the tool returned lines 10-15. Report that.\n\nThe error said src/app.py doesn't exist; entry point is src/main.py. I retried with that path and got lines 10-15 (file ends at 15).",
+     "tool_calls": [],
+     "finish_reason": "stop",
+     "usage": {
+      "prompt_tokens": 638,
+      "completion_tokens": 156,
+      "total_tokens": 794,
+      "prompt_tokens_details": {
+       "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 59
+      }
+     },
+     "timings": null,
+     "ttft_s": null,
+     "wall_s": 4.925,
+     "error": null
+    }
+   ]
+  }
+ },
+ "model": "DeepSeek-V4.1-Flash-1214",
+ "base_url": "http://127.0.0.1:8888",
+ "extra_body": {},
+ "exit_code": 0
+}

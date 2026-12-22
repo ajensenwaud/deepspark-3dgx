@@ -28,7 +28,7 @@ scripts/prepare.sh        # the image (TensorFold 49ed677c + patches-zig/), asse
 Link to the weights: [ajensenwaud/DeepSeek-V4.1-Flash-1214-TFQ6](https://huggingface.co/ajensenwaud/DeepSeek-V4.1-Flash-1214-TFQ6).
 
 Settings in `scripts/config.sh` (override in `scripts/local.sh`): `CONTEXT` (1,048,576), `PARALLEL` (4 conversations
-sharing the window), `DRAFTS=1|0`, `THINKING=1|0`, `IMAGES=1|0`. The API listens on the head only; set `HOST` and `API_KEY_FILE` to
+sharing the window), `DRAFTS=1|0`, `THINKING=1|0`, `IMAGES=1|0`, `SESSION_SLOTS=1|0` (the prompt cache). The API listens on the head only; set `HOST` and `API_KEY_FILE` to
 serve your network.
 
 ## Model
@@ -84,6 +84,7 @@ Three facts planted in one long prompt (1M window), asked for at the end:
 | 995,465 tokens | 3 of 3 | 1,293 tok/s (12.8 min) |
 <!-- /speed -->
 
+Follow-up turns read only what is new: a 232K-token conversation takes 117 s to read once, then about 1 s a turn.
 Performance varies for cold long prompts.
 
 ## Credits and licence

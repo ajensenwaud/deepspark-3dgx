@@ -1,0 +1,47 @@
+{
+ "seed": 1214,
+ "turns": [
+  {
+   "turn": "cold",
+   "prompt_tokens": 9674,
+   "cached": 0,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 6.035,
+   "content": "",
+   "error": null
+  },
+  {
+   "turn": "warm1",
+   "prompt_tokens": 9686,
+   "cached": 0,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 5.508,
+   "content": "The first function defined is `kernel_stream(ledger, token",
+   "error": null
+  },
+  {
+   "turn": "warm2",
+   "prompt_tokens": 9711,
+   "cached": 0,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 5.247,
+   "content": "`schema_render(socket, router)` takes a socket.",
+   "error": null
+  },
+  {
+   "turn": "control",
+   "prompt_tokens": 9712,
+   "cached": 0,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 5.261,
+   "content": "One function that takes a socket is `schema_render(socket, router)`.",
+   "error": null
+  }
+ ],
+ "verdict": "BUSTED",
+ "reason": "warm reuse 0% / 0% < 70% of the previous prompt",
+ "model": "DeepSeek-V4.1-Flash-1214",
+ "base_url": "http://127.0.0.1:8888",
+ "extra_body": {},
+ "exit_code": 1
+}

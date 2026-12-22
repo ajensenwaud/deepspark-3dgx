@@ -93,6 +93,7 @@ MEMGUARD_HOLD_S="${MEMGUARD_HOLD_S:-4}"
 MEMGUARD_HARD_GIB="${MEMGUARD_HARD_GIB:-1}"
 PREFILL="${PREFILL:-replay}"
 SESSIONS="${SESSIONS:-1}"
+SESSION_SLOTS="${SESSION_SLOTS:-1}"    # the prompt cache with several slots: follow-up turns read only what is new (0: off)
 
 # The family's settings, identical on every rank and in the AOT plan. Lossless only: no expert pruning.
 engine_env() {
@@ -101,7 +102,7 @@ engine_env() {
     TF_DSV41_CONTEXT="$CONTEXT" TF_DSV41_SLOTS="$PARALLEL" TF_DSV41_POOL_TOKENS="$POOL"
     TF_DSV41_DRAFTS="$DRAFTS" TF_DSV41_SLOT_DRAFTS="$DRAFTS"
     TF_DSV41_GRAPHS="$GRAPHS" TF_DSV41_PREFILL="$PREFILL" TF_DSV41_KV_SPLIT=1
-    TF_DSV41_SESSIONS="$SESSIONS" TF_DSV41_SAMPLING=1
+    TF_DSV41_SESSIONS="$SESSIONS" TF_DSV41_SESSION_SLOTS="$SESSION_SLOTS" TF_DSV41_SAMPLING=1
   )
   if [[ "$PACK" == tfq ]]; then
     e+=(TF_DSV41_DENSE_MXFP4="$DENSE_MXFP4" TF_DSV41_HEAD_FP8="$HEAD_FP8")

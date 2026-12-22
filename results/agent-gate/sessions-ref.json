@@ -1,0 +1,373 @@
+{
+ "model": "DeepSeek-V4.1-Flash-1214",
+ "rows": {
+  "T=0.0 alone doc-a": [
+   {
+    "sha": "52b3128296134064",
+    "prompt": 5216,
+    "tokens": 88,
+    "cached": 0,
+    "wall_s": 4.66
+   },
+   {
+    "sha": "1944541be8fdcab4",
+    "prompt": 5319,
+    "tokens": 20,
+    "cached": 0,
+    "wall_s": 2.78
+   },
+   {
+    "sha": "14f4e48197da7070",
+    "prompt": 5355,
+    "tokens": 160,
+    "cached": 0,
+    "wall_s": 5.36
+   }
+  ],
+  "T=0.0 alone doc-b": [
+   {
+    "sha": "54a283616507bdb4",
+    "prompt": 11712,
+    "tokens": 106,
+    "cached": 0,
+    "wall_s": 7.54
+   },
+   {
+    "sha": "b9e2ab72c58cb41a",
+    "prompt": 11833,
+    "tokens": 29,
+    "cached": 0,
+    "wall_s": 5.63
+   },
+   {
+    "sha": "bb3dd4e7aa25efb2",
+    "prompt": 11878,
+    "tokens": 160,
+    "cached": 0,
+    "wall_s": 7.98
+   }
+  ],
+  "T=0.0 alone think": [
+   {
+    "sha": "913f849feef64944",
+    "prompt": 1605,
+    "tokens": 213,
+    "cached": 0,
+    "wall_s": 5.76
+   },
+   {
+    "sha": "399bb749044fdfa1",
+    "prompt": 1694,
+    "tokens": 530,
+    "cached": 0,
+    "wall_s": 10.57
+   },
+   {
+    "sha": "7204e2f036b59b76",
+    "prompt": 1735,
+    "tokens": 292,
+    "cached": 0,
+    "wall_s": 7.23
+   }
+  ],
+  "T=0.0 alone image": [
+   {
+    "sha": "d2f79372eceef8be",
+    "prompt": 1011,
+    "tokens": 94,
+    "cached": 0,
+    "wall_s": 3.25
+   },
+   {
+    "sha": "8957a6d319a52790",
+    "prompt": 1120,
+    "tokens": 26,
+    "cached": 0,
+    "wall_s": 1.47
+   },
+   {
+    "sha": "f7947519fd256943",
+    "prompt": 1162,
+    "tokens": 160,
+    "cached": 0,
+    "wall_s": 3.51
+   }
+  ],
+  "T=0.0 together doc-a": [
+   {
+    "sha": "2c6abef131f04fc3",
+    "prompt": 5217,
+    "tokens": 114,
+    "cached": 0,
+    "wall_s": 15.99
+   },
+   {
+    "sha": "7f57a264a51b3c88",
+    "prompt": 5346,
+    "tokens": 29,
+    "cached": 0,
+    "wall_s": 9.54
+   },
+   {
+    "sha": "a28e8c599b545002",
+    "prompt": 5391,
+    "tokens": 160,
+    "cached": 0,
+    "wall_s": 14.82
+   }
+  ],
+  "T=0.0 together doc-b": [
+   {
+    "sha": "2126ecccea8c88b7",
+    "prompt": 11712,
+    "tokens": 106,
+    "cached": 0,
+    "wall_s": 18.81
+   },
+   {
+    "sha": "131ff27bcc5738ff",
+    "prompt": 11833,
+    "tokens": 29,
+    "cached": 0,
+    "wall_s": 9.56
+   },
+   {
+    "sha": "aaa30888dc48e7a9",
+    "prompt": 11878,
+    "tokens": 160,
+    "cached": 0,
+    "wall_s": 12.1
+   }
+  ],
+  "T=0.0 together think": [
+   {
+    "sha": "8dd63c11737a3cce",
+    "prompt": 1605,
+    "tokens": 257,
+    "cached": 0,
+    "wall_s": 40.54
+   },
+   {
+    "sha": "f98b91cb0e29e702",
+    "prompt": 1683,
+    "tokens": 148,
+    "cached": 0,
+    "wall_s": 3.93
+   },
+   {
+    "sha": "fa614768d371c330",
+    "prompt": 1722,
+    "tokens": 700,
+    "cached": 0,
+    "wall_s": 15.68
+   }
+  ],
+  "T=0.0 together image": [
+   {
+    "sha": "2cd014a7719bc7f9",
+    "prompt": 1011,
+    "tokens": 112,
+    "cached": 0,
+    "wall_s": 14.52
+   },
+   {
+    "sha": "76857f449ff9223e",
+    "prompt": 1138,
+    "tokens": 28,
+    "cached": 0,
+    "wall_s": 9.6
+   },
+   {
+    "sha": "4c5199b355bbf6ec",
+    "prompt": 1182,
+    "tokens": 160,
+    "cached": 0,
+    "wall_s": 16.35
+   }
+  ],
+  "T=1.0 alone doc-a": [
+   {
+    "sha": "d8a695023f1bf538",
+    "prompt": 5217,
+    "tokens": 112,
+    "cached": 0,
+    "wall_s": 5.95
+   },
+   {
+    "sha": "210f1b966e3ec17f",
+    "prompt": 5344,
+    "tokens": 28,
+    "cached": 0,
+    "wall_s": 3.3
+   },
+   {
+    "sha": "354e40c142880973",
+    "prompt": 5388,
+    "tokens": 160,
+    "cached": 0,
+    "wall_s": 6.52
+   }
+  ],
+  "T=1.0 alone doc-b": [
+   {
+    "sha": "b1a11f957fa0a5b8",
+    "prompt": 11712,
+    "tokens": 95,
+    "cached": 0,
+    "wall_s": 8.37
+   },
+   {
+    "sha": "569ebd49e2220b4c",
+    "prompt": 11822,
+    "tokens": 25,
+    "cached": 0,
+    "wall_s": 6.12
+   },
+   {
+    "sha": "6b974956cda36b59",
+    "prompt": 11863,
+    "tokens": 158,
+    "cached": 0,
+    "wall_s": 9.03
+   }
+  ],
+  "T=1.0 alone think": [
+   {
+    "sha": "e94e74e51eb33f59",
+    "prompt": 1605,
+    "tokens": 476,
+    "cached": 0,
+    "wall_s": 16.62
+   },
+   {
+    "sha": "63eba15e63f7355d",
+    "prompt": 1720,
+    "tokens": 148,
+    "cached": 0,
+    "wall_s": 5.84
+   },
+   {
+    "sha": "371814c990a412dd",
+    "prompt": 1757,
+    "tokens": 264,
+    "cached": 0,
+    "wall_s": 9.36
+   }
+  ],
+  "T=1.0 alone image": [
+   {
+    "sha": "49fe58ff9d4dfe98",
+    "prompt": 1011,
+    "tokens": 118,
+    "cached": 0,
+    "wall_s": 4.5
+   },
+   {
+    "sha": "cbee1baf53ce34d2",
+    "prompt": 1144,
+    "tokens": 28,
+    "cached": 0,
+    "wall_s": 1.67
+   },
+   {
+    "sha": "32a4ca10e0380947",
+    "prompt": 1188,
+    "tokens": 157,
+    "cached": 0,
+    "wall_s": 5.17
+   }
+  ],
+  "T=1.0 together doc-a": [
+   {
+    "sha": "fb205e4cdf17a01f",
+    "prompt": 5218,
+    "tokens": 83,
+    "cached": 0,
+    "wall_s": 16.61
+   },
+   {
+    "sha": "006def6888465489",
+    "prompt": 5316,
+    "tokens": 19,
+    "cached": 0,
+    "wall_s": 3.87
+   },
+   {
+    "sha": "85b166703c702c75",
+    "prompt": 5351,
+    "tokens": 131,
+    "cached": 0,
+    "wall_s": 23.24
+   }
+  ],
+  "T=1.0 together doc-b": [
+   {
+    "sha": "f3325ef0d4255053",
+    "prompt": 11713,
+    "tokens": 105,
+    "cached": 0,
+    "wall_s": 20.69
+   },
+   {
+    "sha": "64c907287eadd08d",
+    "prompt": 11833,
+    "tokens": 24,
+    "cached": 0,
+    "wall_s": 11.02
+   },
+   {
+    "sha": "34c366f389935558",
+    "prompt": 11873,
+    "tokens": 160,
+    "cached": 0,
+    "wall_s": 16.19
+   }
+  ],
+  "T=1.0 together think": [
+   {
+    "sha": "9e76e5e564f1ae6c",
+    "prompt": 1605,
+    "tokens": 264,
+    "cached": 0,
+    "wall_s": 50.21
+   },
+   {
+    "sha": "05c73fe9741464a0",
+    "prompt": 1697,
+    "tokens": 700,
+    "cached": 0,
+    "wall_s": 21.41
+   },
+   {
+    "sha": "5c47f83f933521bd",
+    "prompt": 1714,
+    "tokens": 400,
+    "cached": 0,
+    "wall_s": 12.84
+   }
+  ],
+  "T=1.0 together image": [
+   {
+    "sha": "b6dd40e8156373d4",
+    "prompt": 1011,
+    "tokens": 151,
+    "cached": 0,
+    "wall_s": 29.46
+   },
+   {
+    "sha": "db332b20699d3241",
+    "prompt": 1177,
+    "tokens": 29,
+    "cached": 0,
+    "wall_s": 8.64
+   },
+   {
+    "sha": "21c2145928240a25",
+    "prompt": 1222,
+    "tokens": 156,
+    "cached": 0,
+    "wall_s": 10.68
+   }
+  ]
+ }
+}

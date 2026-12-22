@@ -1,0 +1,51 @@
+{
+ "seed": 685687403,
+ "turns": [
+  {
+   "turn": "cold",
+   "prompt_tokens": 232013,
+   "cached": 0,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 116.567,
+   "content": "I'll search the file for functions with a `buffer` parameter.",
+   "error": null
+  },
+  {
+   "turn": "warm1",
+   "prompt_tokens": 232037,
+   "cached": 232000,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 1.114,
+   "content": "The first function defined is `driver_index(schema, mutex)`.",
+   "error": null
+  },
+  {
+   "turn": "warm2",
+   "prompt_tokens": 232064,
+   "cached": 232032,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 1.106,
+   "content": "`vector_buffer(socket, handle)` takes a socket.",
+   "error": null
+  },
+  {
+   "turn": "control",
+   "prompt_tokens": 232065,
+   "cached": 0,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 115.334,
+   "content": "`vector_buffer(socket, handle)` takes a socket.",
+   "error": null
+  }
+ ],
+ "verdict": "HEALTHY",
+ "reason": "warm reuse 100% / 100%, control 0%",
+ "model": "DeepSeek-V4.1-Flash-1214",
+ "base_url": "http://127.0.0.1:8888",
+ "extra_body": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "exit_code": 0
+}

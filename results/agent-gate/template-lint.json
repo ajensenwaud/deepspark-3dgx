@@ -1,0 +1,22 @@
+{
+ "template": [
+  {
+   "code": "reasoning-stripped",
+   "level": "INFO",
+   "line": 5,
+   "message": "earlier turns' reasoning is cut or limited; the history re-renders, so the prompt cache misses from the first cut turn"
+  },
+  {
+   "code": "effort-in-prompt",
+   "level": "WARN",
+   "line": 195,
+   "message": "renders the reasoning effort as prompt text (\"Reasoning Effort: \"); a different effort on a later turn changes the prefix and the prompt cache misses"
+  },
+  {
+   "code": "knobs",
+   "level": "INFO",
+   "line": 0,
+   "message": "reads enable_thinking, reasoning_effort, thinking"
+  }
+ ]
+}

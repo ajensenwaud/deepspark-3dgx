@@ -1,0 +1,191 @@
+{
+ "model": "DeepSeek-V4.1-Flash-1214",
+ "rows": [
+  {
+   "prompt": "code",
+   "temperature": 0.0,
+   "plain": {
+    "sha": "5514b3eb80d11860",
+    "tokens": 256
+   },
+   "drafted": {
+    "sha": "5514b3eb80d11860",
+    "tokens": 256
+   },
+   "concurrent": [
+    {
+     "sha": "5514b3eb80d11860",
+     "tokens": 256
+    },
+    {
+     "sha": "5514b3eb80d11860",
+     "tokens": 256
+    },
+    {
+     "sha": "5514b3eb80d11860",
+     "tokens": 256
+    },
+    {
+     "sha": "5514b3eb80d11860",
+     "tokens": 256
+    }
+   ],
+   "equal": true
+  },
+  {
+   "prompt": "prose",
+   "temperature": 0.0,
+   "plain": {
+    "sha": "ed68569182f57700",
+    "tokens": 256
+   },
+   "drafted": {
+    "sha": "ed68569182f57700",
+    "tokens": 256
+   },
+   "concurrent": [
+    {
+     "sha": "ed68569182f57700",
+     "tokens": 256
+    },
+    {
+     "sha": "ed68569182f57700",
+     "tokens": 256
+    },
+    {
+     "sha": "ed68569182f57700",
+     "tokens": 256
+    },
+    {
+     "sha": "ed68569182f57700",
+     "tokens": 256
+    }
+   ],
+   "equal": true
+  },
+  {
+   "prompt": "agent",
+   "temperature": 0.0,
+   "plain": {
+    "sha": "f48ab6cedd541e59",
+    "tokens": 256
+   },
+   "drafted": {
+    "sha": "f48ab6cedd541e59",
+    "tokens": 256
+   },
+   "concurrent": [
+    {
+     "sha": "f48ab6cedd541e59",
+     "tokens": 256
+    },
+    {
+     "sha": "f48ab6cedd541e59",
+     "tokens": 256
+    },
+    {
+     "sha": "f48ab6cedd541e59",
+     "tokens": 256
+    },
+    {
+     "sha": "f48ab6cedd541e59",
+     "tokens": 256
+    }
+   ],
+   "equal": true
+  },
+  {
+   "prompt": "code",
+   "temperature": 1.0,
+   "plain": {
+    "sha": "f6d5113b43a76b51",
+    "tokens": 256
+   },
+   "drafted": {
+    "sha": "f6d5113b43a76b51",
+    "tokens": 256
+   },
+   "concurrent": [
+    {
+     "sha": "f6d5113b43a76b51",
+     "tokens": 256
+    },
+    {
+     "sha": "f6d5113b43a76b51",
+     "tokens": 256
+    },
+    {
+     "sha": "f6d5113b43a76b51",
+     "tokens": 256
+    },
+    {
+     "sha": "f6d5113b43a76b51",
+     "tokens": 256
+    }
+   ],
+   "equal": true
+  },
+  {
+   "prompt": "prose",
+   "temperature": 1.0,
+   "plain": {
+    "sha": "5bceb38f2c3fb5a1",
+    "tokens": 256
+   },
+   "drafted": {
+    "sha": "5bceb38f2c3fb5a1",
+    "tokens": 256
+   },
+   "concurrent": [
+    {
+     "sha": "5bceb38f2c3fb5a1",
+     "tokens": 256
+    },
+    {
+     "sha": "5bceb38f2c3fb5a1",
+     "tokens": 256
+    },
+    {
+     "sha": "5bceb38f2c3fb5a1",
+     "tokens": 256
+    },
+    {
+     "sha": "5bceb38f2c3fb5a1",
+     "tokens": 256
+    }
+   ],
+   "equal": true
+  },
+  {
+   "prompt": "agent",
+   "temperature": 1.0,
+   "plain": {
+    "sha": "9694544fc3c14c39",
+    "tokens": 256
+   },
+   "drafted": {
+    "sha": "9694544fc3c14c39",
+    "tokens": 256
+   },
+   "concurrent": [
+    {
+     "sha": "9694544fc3c14c39",
+     "tokens": 256
+    },
+    {
+     "sha": "9694544fc3c14c39",
+     "tokens": 256
+    },
+    {
+     "sha": "9694544fc3c14c39",
+     "tokens": 256
+    },
+    {
+     "sha": "9694544fc3c14c39",
+     "tokens": 256
+    }
+   ],
+   "equal": true
+  }
+ ]
+}

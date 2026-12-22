@@ -1,0 +1,47 @@
+{
+ "seed": 77,
+ "turns": [
+  {
+   "turn": "cold",
+   "prompt_tokens": 9727,
+   "cached": 0,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 6.37,
+   "content": "",
+   "error": null
+  },
+  {
+   "turn": "warm1",
+   "prompt_tokens": 9739,
+   "cached": 9712,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 1.491,
+   "content": "The first function defined is `server_kernel(record, vector)`.",
+   "error": null
+  },
+  {
+   "turn": "warm2",
+   "prompt_tokens": 9766,
+   "cached": 9728,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 2.08,
+   "content": "One function",
+   "error": null
+  },
+  {
+   "turn": "control",
+   "prompt_tokens": 9767,
+   "cached": 0,
+   "field": "usage.prompt_tokens_details.cached_tokens",
+   "wall_s": 5.974,
+   "content": "One function that takes a socket is `schema_parser(socket, signal)`.",
+   "error": null
+  }
+ ],
+ "verdict": "HEALTHY",
+ "reason": "warm reuse 100% / 100%, control 0%",
+ "model": "DeepSeek-V4.1-Flash-1214",
+ "base_url": "http://127.0.0.1:8888",
+ "extra_body": {},
+ "exit_code": 0
+}
