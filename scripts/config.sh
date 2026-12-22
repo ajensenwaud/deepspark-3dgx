@@ -21,7 +21,7 @@ where() { [[ "${RANK_HOSTS[$1]}" == - ]] && echo "here" || echo "on ${RANK_HOSTS
 # Engine: TensorFold main at a pinned commit, plus patches-zig/ (TF_TREE: the patched tree every build must reach)
 TF_REPO="${TF_REPO:-https://github.com/ashhart/TensorFold.git}"
 TF_COMMIT="${TF_COMMIT:-49ed677cd5597d0d81bfb9cbb5db87d57f02eaf3}"
-TF_TREE="${TF_TREE:-ffa68111d4a090bef9126305d138c1a7b3fb380b}"   # main 49ed677c + patches-zig/0001-0014
+TF_TREE="${TF_TREE:-484fa495e0e43cab4084c7ca33dccb48871dd1df}"   # main 49ed677c + patches-zig/0001-0015
 BUILD_BASE="${BUILD_BASE:-qwen4spark-zig:0.17.0}"   # Zig 0.17.0, nvcc/ptxas 13.3.73, torch 2.13, Triton 3.7.1
 # BUILD_BASE is built from docker/Dockerfile.base on this image when missing
 BASE_IMAGE="${BASE_IMAGE:-ghcr.io/miaai-lab/glm-5.3-flash-exl3-2x-dgx-sparks-tensorfold@sha256:14f15591eae5d6a540f09218d3852068962fe5381371bbfefe0e9194cd834529}"
@@ -91,6 +91,7 @@ MIN_AVAIL_GIB="${MIN_AVAIL_GIB:-100}"  # refuse to start below this MemAvailable
 MEMGUARD_GIB="${MEMGUARD_GIB:-2.5}"    # stop a rank whose node stays under this for MEMGUARD_HOLD_S (0: off)
 MEMGUARD_HOLD_S="${MEMGUARD_HOLD_S:-4}"
 MEMGUARD_HARD_GIB="${MEMGUARD_HARD_GIB:-1}"
+NON_BOS_GUARD="${NON_BOS_GUARD:-1}"    # 1: the fix for 1214's garbled short replies (TensorFold #10967); 0: the weights as released
 PREFILL="${PREFILL:-replay}"
 SESSIONS="${SESSIONS:-1}"
 SESSION_SLOTS="${SESSION_SLOTS:-1}"    # the prompt cache with several slots: follow-up turns read only what is new (0: off)
@@ -102,6 +103,7 @@ engine_env() {
     TF_DSV41_CONTEXT="$CONTEXT" TF_DSV41_SLOTS="$PARALLEL" TF_DSV41_POOL_TOKENS="$POOL"
     TF_DSV41_DRAFTS="$DRAFTS" TF_DSV41_SLOT_DRAFTS="$DRAFTS"
     TF_DSV41_GRAPHS="$GRAPHS" TF_DSV41_PREFILL="$PREFILL" TF_DSV41_KV_SPLIT=1
+    TF_DS_NON_BOS_GUARD="$NON_BOS_GUARD"
     TF_DSV41_SESSIONS="$SESSIONS" TF_DSV41_SESSION_SLOTS="$SESSION_SLOTS" TF_DSV41_SAMPLING=1
   )
   if [[ "$PACK" == tfq ]]; then

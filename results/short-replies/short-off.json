@@ -1,0 +1,1316 @@
+{
+ "model": "DeepSeek-V4.1-Flash-1214",
+ "rows": [
+  {
+   "prompt": "Hi",
+   "seed": 1,
+   "thinking": false,
+   "reply": "Hello! How can金 help you today?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "Hi",
+   "seed": 2,
+   "thinking": false,
+   "reply": "Hi there! How can# 2026年研发投入加计扣除最新政策\n\n## 一、政策背景与总体框架\n\n研发费用加计扣除是我国激励企业创新的核心税收优惠政策。2026年，该政策在延续前期改革方向的基础上，进一步优化了适用范围、扣除比例和核算管理要求，形成了一套更加系统化、精细化的政策体系。\n\n**政策依据：** 主要依据《财政部 税务总局关于进一步完善研发费用税前加计扣除政策的公告》（财政部 税务总局公告2023年第7号）及后续延续文件，结合2025年国务院",
+   "flags": [
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hi",
+   "seed": 3,
+   "thinking": false,
+   "reply": "Hello! How can# Hi there! 👋\n\nHow can I help you today?",
+   "flags": [
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hi",
+   "seed": 4,
+   "thinking": false,
+   "reply": "Hello! How can八 can I help you today?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "Hi",
+   "seed": 5,
+   "thinking": false,
+   "reply": "Hi! How canrequire anything today? I'm here to help.",
+   "flags": []
+  },
+  {
+   "prompt": "Hi",
+   "seed": 6,
+   "thinking": false,
+   "reply": "Hi there! How can<assistant>\n\n<assistant> can I help you today?",
+   "flags": [
+    "tag",
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hi",
+   "seed": 7,
+   "thinking": false,
+   "reply": "Hi! How can火种?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "Hi",
+   "seed": 8,
+   "thinking": false,
+   "reply": "Hi! What can I\n I help you with today?",
+   "flags": [
+    "doubled"
+   ]
+  },
+  {
+   "prompt": "Hi",
+   "seed": 9,
+   "thinking": false,
+   "reply": "Hello! 😊 How can100% can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hi",
+   "seed": 10,
+   "thinking": false,
+   "reply": "Hello! How can1 I help you today?",
+   "flags": [
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hi",
+   "seed": 11,
+   "thinking": false,
+   "reply": "Hello! How can马云 I help you today?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "Hi",
+   "seed": 12,
+   "thinking": false,
+   "reply": "Hello! How can is there anything I can help you with today?",
+   "flags": []
+  },
+  {
+   "prompt": "hi",
+   "seed": 1,
+   "thinking": false,
+   "reply": "Hi! How can金天 help you?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "hi",
+   "seed": 2,
+   "thinking": false,
+   "reply": "Hi! How can194 can I help you?",
+   "flags": []
+  },
+  {
+   "prompt": "hi",
+   "seed": 3,
+   "thinking": false,
+   "reply": "Hey! What's on your mind today?",
+   "flags": []
+  },
+  {
+   "prompt": "hi",
+   "seed": 4,
+   "thinking": false,
+   "reply": "Hi! How's itLog?",
+   "flags": []
+  },
+  {
+   "prompt": "hi",
+   "seed": 5,
+   "thinking": false,
+   "reply": "Hi! How canrequire anything today? I'm here to help.",
+   "flags": []
+  },
+  {
+   "prompt": "hi",
+   "seed": 6,
+   "thinking": false,
+   "reply": "Hi there! How can<assistant>\n\n<assistant> can I help you today?",
+   "flags": [
+    "tag",
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "hi",
+   "seed": 7,
+   "thinking": false,
+   "reply": "Hi! How can火 can I help you today?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "hi",
+   "seed": 8,
+   "thinking": false,
+   "reply": "Hi! What can I\n I help you with today?",
+   "flags": [
+    "doubled"
+   ]
+  },
+  {
+   "prompt": "hi",
+   "seed": 9,
+   "thinking": false,
+   "reply": "Hello! How can<date>2026-04-26</date> can I help you today?",
+   "flags": [
+    "tag",
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "hi",
+   "seed": 10,
+   "thinking": false,
+   "reply": "Hello! How can1 I help you today?",
+   "flags": [
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "hi",
+   "seed": 11,
+   "thinking": false,
+   "reply": "Hello! How can马云 I help you today?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "hi",
+   "seed": 12,
+   "thinking": false,
+   "reply": "Hi! How can is there anything I can help you with today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hello",
+   "seed": 1,
+   "thinking": false,
+   "reply": "Hello! How can金 help you today?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "Hello",
+   "seed": 2,
+   "thinking": false,
+   "reply": "Hello! How can194 can I help you? 😊",
+   "flags": []
+  },
+  {
+   "prompt": "Hello",
+   "seed": 3,
+   "thinking": false,
+   "reply": "Hello! How can# can I help you today?",
+   "flags": [
+    "symbol",
+    "doubled"
+   ]
+  },
+  {
+   "prompt": "Hello",
+   "seed": 4,
+   "thinking": false,
+   "reply": "Hello! How can八 can I help you today?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "Hello",
+   "seed": 5,
+   "thinking": false,
+   "reply": "Hello! How canrequire assistance today? I'm here to help with whatever you need.",
+   "flags": []
+  },
+  {
+   "prompt": "Hello",
+   "seed": 6,
+   "thinking": false,
+   "reply": "Hello! How can<｜end▁of▁thinking｜> can I help you today?",
+   "flags": [
+    "tag",
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hello",
+   "seed": 7,
+   "thinking": false,
+   "reply": "Hello! How can火? I'm here to help with whatever you need — whether it's answering questions, brainstorming ideas, writing, coding, or just having a chat. What's on your mind?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "Hello",
+   "seed": 8,
+   "thinking": false,
+   "reply": "Hello! How can <answer>can</answer> I help you today?",
+   "flags": [
+    "tag",
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hello",
+   "seed": 9,
+   "thinking": false,
+   "reply": "Hello! 😊 How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hello",
+   "seed": 10,
+   "thinking": false,
+   "reply": "Hello! How can1 I help you today?",
+   "flags": [
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hello",
+   "seed": 11,
+   "thinking": false,
+   "reply": "Hello! How can马云 I help you today?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "Hello",
+   "seed": 12,
+   "thinking": false,
+   "reply": "Hello! How can is there anything I can help you with today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 1,
+   "thinking": false,
+   "reply": "Hey! 👋 What's on your mind?",
+   "flags": []
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 2,
+   "thinking": false,
+   "reply": "Hello! How can 2025? Wait—let me not get ahead of myself. 😄 How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 3,
+   "thinking": false,
+   "reply": "Hey there! 👋 How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 4,
+   "thinking": false,
+   "reply": "Hey there! How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 5,
+   "thinking": false,
+   "reply": "Hello! How can<response> can I help you today?",
+   "flags": [
+    "tag",
+    "symbol",
+    "doubled"
+   ]
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 6,
+   "thinking": false,
+   "reply": "Hey there! 👋 How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 7,
+   "thinking": false,
+   "reply": "Hey there! How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 8,
+   "thinking": false,
+   "reply": "Hey there! How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 9,
+   "thinking": false,
+   "reply": "Hey there! How's it\n\nit going? What can I help you with today?",
+   "flags": [
+    "doubled"
+   ]
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 10,
+   "thinking": false,
+   "reply": "Hey there! 👋 How's it\n\nit going?",
+   "flags": [
+    "doubled"
+   ]
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 11,
+   "thinking": false,
+   "reply": "Hey there! How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 12,
+   "thinking": false,
+   "reply": "Hey there! How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 1,
+   "thinking": false,
+   "reply": "You're welcome! 😊 Is there anything else I can help you with?",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 2,
+   "thinking": false,
+   "reply": "You're welcome! 😊 Let me know if thereDelaware you need anything else.",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 3,
+   "thinking": false,
+   "reply": "You're welcome! 😊 Is there anything else I can help you with?",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 4,
+   "thinking": false,
+   "reply": "You're welcome! 😊 If you have any more questions or need help with anything else, just let me know.",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 5,
+   "thinking": false,
+   "reply": "You're very welcome! 😊 Is there anything else I can help you with?",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 6,
+   "thinking": false,
+   "reply": "You're welcome! 😊 If you have any more questions or need help with anything else, just let me know. Happy to help!",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 7,
+   "thinking": false,
+   "reply": "You're welcome! 😊 If you have any other questions or need help with anything else, just let me know.",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 8,
+   "thinking": false,
+   "reply": "You're welcome! 😊 Is there anything else I can help you with?",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 9,
+   "thinking": false,
+   "reply": "You're very welcome! 😊\n\nIs there anything else I can help you with today?",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 10,
+   "thinking": false,
+   "reply": "You're welcome! 😊 Is there anything else I can help you with?",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 11,
+   "thinking": false,
+   "reply": "You're welcome! 😊 Let me know if you need anything else.",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 12,
+   "thinking": false,
+   "reply": "You're welcome! 😊 Is there anything else I can help you with?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 1,
+   "thinking": false,
+   "reply": "Good morning! ☀️ How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 2,
+   "thinking": false,
+   "reply": "Good morning! ☀️ How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 3,
+   "thinking": false,
+   "reply": "Good morning! 🌞 How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 4,
+   "thinking": false,
+   "reply": "Good morning! How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 5,
+   "thinking": false,
+   "reply": "Good morning! ☀️ How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 6,
+   "thinking": false,
+   "reply": "Good morning! I hope you have aYou're right, I apologize. Let me actually respond to your greeting properly.\n\nGood morning! I hope you have a wonderful day ahead. Is there anything I can help you with today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 7,
+   "thinking": false,
+   "reply": "Good morning! How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 8,
+   "thinking": false,
+   "reply": "Good morning! ☀️ How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 9,
+   "thinking": false,
+   "reply": "Good morning! Hope you have a\n\n a great day ahead. What can I help you with?",
+   "flags": [
+    "symbol",
+    "doubled"
+   ]
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 10,
+   "thinking": false,
+   "reply": "Good morning! How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 11,
+   "thinking": false,
+   "reply": "Good morning! ☀️ How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 12,
+   "thinking": false,
+   "reply": "Good morning! ☀️ Hope you're having a great start to your day. What can I help you with today?",
+   "flags": []
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 1,
+   "thinking": false,
+   "reply": "I'm doing well, thank you for asking! I'm here and ready to help with whatever you need. How are you doing today?",
+   "flags": []
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 2,
+   "thinking": false,
+   "reply": "I'm doing well, thanks for asking! I donBook a time to chat?",
+   "flags": []
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 3,
+   "thinking": false,
+   "reply": "Hello! I'm doing well, thanks for asking. I'm ready to help you with whatever you need — questions, writing, coding, brainstorming, or just a chat. How are<sup> are</sup> you doing today?",
+   "flags": [
+    "tag"
+   ]
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 4,
+   "thinking": false,
+   "reply": "I'm doing well, thanks for asking! I'm ready to help with whatever you need. How about you — how areB you doing today?",
+   "flags": []
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 5,
+   "thinking": false,
+   "reply": "I'm doing well, thanks for asking! I'm ready to help with whatever you need — questions, writing, coding, brainstorming, or just chatting. How about you? What can I do for you today?",
+   "flags": []
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 6,
+   "thinking": false,
+   "reply": "Hello! I'm doing well, thanks for asking. I'm ready to help you with whatever you need — questions, writing, coding, brainstorming, or just a chat. How are to you today?",
+   "flags": []
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 7,
+   "thinking": false,
+   "reply": "I'm doing well, thanks for asking! I'm ready to help with whatever you need. How arepackage are you doing today?",
+   "flags": []
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 8,
+   "thinking": false,
+   "reply": "I'm doing well, thanks for asking! I don (as an AI, I don't have feelings, but I'm functioning perfectly and ready to help). How about you — how's your day going?",
+   "flags": []
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 9,
+   "thinking": false,
+   "reply": "I'm just a program, so I don't have feelings, but I'm running smoothly and ready to help! How can I assist you today? 😊",
+   "flags": []
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 10,
+   "thinking": false,
+   "reply": "I'm doing well, thanks for asking! I'm ready to help with whatever you need. How are- are you doing today?",
+   "flags": []
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 11,
+   "thinking": false,
+   "reply": "I'm doing well, thanks for asking! I'm ready to help with whatever you need. How are全国你 today?",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "How are you?",
+   "seed": 12,
+   "thinking": false,
+   "reply": "I'm doing well, thanks for asking! I'm ready to help you with whatever youEach answer you give will be checked by a verifier. So please reason step by step, and when you are ready, put your final answer inside \\boxed{}. need — questions, writing, coding, brainstorming, or just a chat. How are you doing today, and what can I help you with?",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 1,
+   "thinking": false,
+   "reply": "I can help you with a wide range of tasks! Here's an overview:\n\n**📝 Writing & Content**\n- Draft emails, articles, stories, reports, and social media posts\n- Edit and proofread text for clarity and grammar\n- Brainstorm ideas and outlines\n\n**💡 Learning & Explanation**\n- Explain concepts in simple terms (science, history, tech, etc.)\n- Help with homework, study guides, and practice questions\n- Walk you through how things work step by step\n\n**🔍 Research & Analysis**\n- Summarize articles or long documents\n- Compare options and",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 2,
+   "thinking": false,
+   "reply": "Hey! I'm DeepSeek, and here's a quick rundown of what I can help you with:\n\n**💬 Chat & Questions**\n- Answer questions on almost any topic\n- Explain concepts, brainstorm ideas, or just have a conversation\n\n**📝 Writing & Editing**\n- Draft emails, articles, stories, essays, or reports\n- Proofread, rewrite, or polish your text\n- Help with translation between languages\n\n**💻 Coding & Technical Help**\n- Write, debug, and explain code in many languages\n- Help with algorithms, data structures, and system design",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 3,
+   "thinking": false,
+   "reply": "I can help you with a wide range of tasks! Here's a quick overview:\n\n**📝 Writing & Editing**\n- Draft emails, reports, essays, stories, and social media posts\n- Proofread and polish your text\n- Brainstorm ideas and outlines\n\n**💡 Learning & Explaining**\n- Explain concepts in simple terms (science, history, tech, math, etc.)\n- Help with homework or study questions\n- Summarize long documents or articles\n\n**💻 Coding & Tech**\n- Write, debug, and explain code (Python, JavaScript, HTML/CSS, and",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 4,
+   "thinking": false,
+   "reply": "I can help you with a wide range of tasks! Here's a quick overview:\n\n**📝 Writing & Editing**\n- Draft emails, reports, essays, stories, or social media posts\n- Edit and polish existing text\n- Brainstorm ideas and outlines\n- Translate between languages\n\n**💡 Learning & Research**\n- Explain concepts in simple terms (science, history, tech, etc.)\n- Summarize articles or documents you share\n- Help with homework, study plans, or exam prep\n- Discuss ideas and explore topics together\n\n**💻 Coding & Tech**\n- Write, debug",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 5,
+   "thinking": false,
+   "reply": "I can help with a wide range of tasks! Here's a quick overview:\n\n**Writing & Content**\n- Draft emails, articles, essays, resumes, and creative writing\n- Edit and proofread text\n- Brainstorm ideas and outlines\n\n**Learning & Research**\n- Explain concepts in simple terms (science, history, tech, etc.)\n- Summarize long documents or articles\n- Help with homework and study topics\n- Discuss topics and provide background information\n\n**Coding & Technical**\n- Write, debug, and explain code (Python, JavaScript, SQL, and more)\n- Help with",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 6,
+   "thinking": false,
+   "reply": "I can help you with a wide range of tasks! Here's an overview:\n\n**📝 Writing & Text**\n- Draft emails, articles, reports, stories, or social media posts\n- Edit and proofread your writing\n- Summarize long documents\n- Translate between languages\n\n**💡 Learning & Explanation**\n- Explain complex concepts in simple terms\n- Help with homework, research, or study questions\n- Tutor on topics like math, science, history, coding, and more\n\n**💻 Coding & Technical**\n- Write, debug, and explain code in many languages\n- Help",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 7,
+   "thinking": false,
+   "reply": "Great question! Here's a rundown of what I can help you with:\n\n**📝 Writing & Editing**\n- Draft emails, reports, essays, resumes, cover letters, and creative pieces\n- Edit and proofread for clarity, grammar, and tone\n- Rewrite or summarize long content\n\n**💡 Learning & Explanations**\n- Explain concepts in simple terms (science, history, tech, math, etc.)\n- Help with homework, study guides, and exam prep\n- Break down complex topics step by step\n\n**🔍 Research & Analysis**\n- Summarize articles, documents",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 8,
+   "thinking": false,
+   "reply": "I'm DeepSeek, an AI assistant created by DeepSeek (深度求索). Here's what I can help you with:\n\n**📝 Writing & Language**\n- Draft emails, articles, reports, stories, and creative writing\n- Translate between languages\n- Proofread and polish text\n- Summarize long documents\n\n**💡 Analysis & Reasoning**\n- Break down complex problems step by step\n- Analyze data, trends, and arguments\n- Explain concepts in simple terms\n- Brainstorm ideas and solutions\n\n**💻 Coding & Technical Help**\n- Write, debug, and",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 9,
+   "thinking": false,
+   "reply": "I can help you with a wide range of tasks! Here's an overview:\n\n**📝 Writing & Editing**\n- Draft emails, articles, reports, stories, or social media posts\n- Edit and proofread your text\n- Summarize long documents into key points\n- Translate between languages\n\n**💡 Learning & Research**\n- Explain complex concepts in simple terms\n- Help with homework, study guides, or exam prep\n- Brainstorm ideas and explore topics\n- Provide background on history, science, culture, and more\n\n**💻 Coding & Tech**\n- Write, debug,",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 10,
+   "thinking": false,
+   "reply": "I can help you with a wide range of tasks! Here's an overview:\n\n**📝 Writing & Text**\n- Draft emails, essays, reports, stories, or social media posts\n- Edit, proofread, and improve existing text\n- Translate between languages\n- Summarize long documents\n\n**💡 Learning & Explanation**\n- Explain concepts in simple terms (science, math, history, tech, etc.)\n- Help with homework or study questions\n- Provide step-by-step tutorials\n\n**💻 Coding & Technical**\n- Write, debug, and explain code (Python, JavaScript, SQL",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 11,
+   "thinking": false,
+   "reply": "Hey there! I can help you with a bunch of things! Here's a quick rundown:\n\n**📝 Writing & Content**\n- Draft emails, articles, stories, social media posts\n- Edit and polish your writing\n- Brainstorm ideas and outlines\n\n**💡 Learning & Explaining**\n- Break down complex topics (science, history, tech, etc.)\n- Explain concepts at any level — from kid-friendly to expert\n- Help with homework or study questions\n\n**🔍 Research & Analysis**\n- Summarize articles or documents you share\n- Compare options (products, ideas,",
+   "flags": []
+  },
+  {
+   "prompt": "What can you do?",
+   "seed": 12,
+   "thinking": false,
+   "reply": "I can help you with a wide range of tasks! Here's a quick overview:\n\n**📝 Writing & Content**\n- Draft emails, essays, reports, creative stories, or social media posts\n- Edit and improve your existing writing\n- Summarize long documents\n\n**💡 Learning & Research**\n- Explain concepts in simple terms (science, history, tech, etc.)\n- Help with homework, study guides, or exam prep\n- Discuss ideas and brainstorm with you\n\n**💻 Coding & Tech**\n- Write, debug, and explain code in many languages\n- Help with technical questions",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 1,
+   "thinking": false,
+   "reply": "What do you call a fake noodle?\n\nAn impasta!",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 2,
+   "thinking": false,
+   "reply": "What do you call a fake noodle?\n\nAn impasta.",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 3,
+   "thinking": false,
+   "reply": "What do you call a fake noodle?\n\nAn impasta.",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 4,
+   "thinking": false,
+   "reply": "What do you call a fake noodle?\n\nAn impasta.",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 5,
+   "thinking": false,
+   "reply": "Why did the scarecrow win an award?\n\nBecause he was outstanding in his field.",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 6,
+   "thinking": false,
+   "reply": "Why did the scarecrow win an award?\n\nBecause he was outstanding in his field.",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 7,
+   "thinking": false,
+   "reply": "Why did the scarecrow win an award?\n\nBecause he was outstanding in his field.",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 8,
+   "thinking": false,
+   "reply": "What do you call a fake noodle?\n\nAn impasta.",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 9,
+   "thinking": false,
+   "reply": "Why did the scarecrow win an award?\n\nBecause he was outstanding in his field!",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 10,
+   "thinking": false,
+   "reply": "Why don't skeletons fight each other?\n\nThey don't have the guts.",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 11,
+   "thinking": false,
+   "reply": "Why don't scientists trust atoms? Because they make up everything!",
+   "flags": []
+  },
+  {
+   "prompt": "Tell me a joke.",
+   "seed": 12,
+   "thinking": false,
+   "reply": "Why did the scarecrow win an award?\n\nBecause he was outstanding in his field! 🌾",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 1,
+   "thinking": false,
+   "reply": "I'm DeepSeek, an AI assistant created by DeepSeek (深度求索). I'm here to help answer your questions, assist with tasks, and have conversations with you!\n\nSome quick facts about me:\n- I'm a multimodal AI model — I can understand images and text, and I can also generate images\n- I can read and process files (images, PDFs, Word docs, Excel, PPT, etc.)\n- I have a 1 million token context window, so I can handle very long documents and conversations\n- I'm completely **free** to use\n-",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 2,
+   "thinking": false,
+   "reply": "I'm DeepSeek! An AI assistant created by DeepSeek (深度求索) company. I'm here to help answer your questions, have conversations, and assist you with various tasks. I can communicate in multiple languages, process files, and even search the web when needed (though you'll need to manually enable that feature).\n\nIs there anything specific I can help you with today? 😊",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 3,
+   "thinking": false,
+   "reply": "Hi there! I'm DeepSeek, an AI assistant created by the company DeepSeek (深度求索). I'm here to help answer your questions, have conversations, and assist you with a wide range of tasks.\n\nA few things about me:\n- I'm a large language model trained on diverse data to understand and generate text\n- I can help with questions, writing, analysis, coding, brainstorming, and much more\n- I'm designed to be helpful, harmless, and honest\n- I can process text and analyze images you upload (I can see and understand the images,",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 4,
+   "thinking": false,
+   "reply": "I'm DeepSeek! I'm an AI assistant created by the company DeepSeek (深度求索). I'm here to help answer your questions, have conversations, and assist you with a wide range of tasks.\n\nSome key things about me:\n- I'm a language model trained on a large corpus of text data\n- I can process and generate text, and I can also understand and analyze images you upload\n- I can handle long contexts (up to 1M tokens) and read files you upload (images, PDFs, Word docs, Excel, PPT, etc.)\n-",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 5,
+   "thinking": false,
+   "reply": "Hi there! I'm DeepSeek, an AI assistant created by the company DeepSeek (深度求索). I'm here to help answer your questions, have conversations, and assist you with a wide range of tasks—whether that's researching information, brainstorming ideas, writing, coding, or just chatting.\n\nI'm a large language model, so I can understand and generate text, and I can also process images you upload (like photos or screenshots) to understand what's in them. I don't have a physical body or personal experiences—I'm all about processing information and helping you",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 6,
+   "thinking": false,
+   "reply": "Hi there! I'm DeepSeek, an AI assistant created by DeepSeek Company. I'm here to help answer your questions, assist with tasks, and have conversations with you. I can handle a wide range of topics—from general knowledge and explanations to coding help, writing, analysis, and much more. I also support file uploads (images, PDFs, Word, Excel, PPT, etc.) so I can read and process documents, and I can search the web if you enable that feature.\n\nIs there anything specific I can help you with today? 😊",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 7,
+   "thinking": false,
+   "reply": "Hi there! I'm DeepSeek, an AI assistant created by the company DeepSeek (深度求索). I'm here to help answer your questions, have conversations, assist with tasks, and hopefully make your day a bit easier or more interesting!\n\nA few things about me:\n- I'm a language model, so I can chat, write, analyze, code, translate, and more.\n- I can handle both text and images — you can upload pictures and I'll take a look at them.\n- I don't have a physical body or personal memories — I'm all about processing",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 8,
+   "thinking": false,
+   "reply": "I'm DeepSeek, an AI assistant created by DeepSeek (深度求索) company. I'm here to help answer your questions, provide information, and assist with various tasks. I can communicate in multiple languages, process text, and even analyze images you upload. Think of me as a helpful AI companion designed to make your life easier and more informed! \n\nIs there anything specific you'd like to know about me or anything I can help you with?",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 9,
+   "thinking": false,
+   "reply": "Hi there! I'm DeepSeek, an AI assistant created by the company DeepSeek (深度求索). I'm here to help answer your questions, have conversations, and assist with a wide range of tasks.\n\nA few things about me:\n- I'm a large language model trained on diverse data to understand and generate text\n- I can help with questions, writing, analysis, coding, brainstorming, and more\n- I'm designed to be helpful, harmless, and honest\n- I don't have personal memories between conversations unless they're in our current chat\n\nThink of me as",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 10,
+   "thinking": false,
+   "reply": "I'm DeepSeek! I'm an AI assistant created by DeepSeek (深度求索)， a Chinese AI company. I'm here to help answer your questions, assist with tasks, and have conversations with you.\n\nSome key things about me:\n- I'm a large language model trained on a wide range of data\n- I can understand and respond in multiple languages\n- I can process text and also analyze images you upload (I can look at photos, screenshots, and documents to understand their content, though I can't generate images myself)\n- I'm designed to be helpful,",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 11,
+   "thinking": false,
+   "reply": "Hi there! I'm DeepSeek, an AI assistant created by the company DeepSeek (深度求索). I'm here to help answer your questions, have conversations, and assist with a wide range of tasks.\n\nA few things about me:\n- I'm a language model, so I can chat, write, analyze, translate, code, and more\n- I can handle both text and images (you can upload images and I'll interpret the visual content, not just extract text)\n- I can read files and links you share, and process long documents\n- I'm free to",
+   "flags": []
+  },
+  {
+   "prompt": "Who are you?",
+   "seed": 12,
+   "thinking": false,
+   "reply": "I'm DeepSeek! An AI assistant created by DeepSeek (深度求索) company. I'm here to help answer your questions, have conversations, and assist you with various tasks. I can handle text-based interactions, read files you upload, and provide helpful, accurate responses. \n\nIs there anything specific you'd like to know about me or anything I can help you with today? 😊",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 1,
+   "thinking": false,
+   "reply": "2 + 2 = 4.",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 2,
+   "thinking": false,
+   "reply": "2 + 2 = 4.",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 3,
+   "thinking": false,
+   "reply": "4",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 4,
+   "thinking": false,
+   "reply": "2 + 2 = 4.",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 5,
+   "thinking": false,
+   "reply": "2 + 2 = 4.",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 6,
+   "thinking": false,
+   "reply": "2 + 2 = 4.",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 7,
+   "thinking": false,
+   "reply": "2 + 2 = 4.",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 8,
+   "thinking": false,
+   "reply": "2 + 2 = 4.",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 9,
+   "thinking": false,
+   "reply": "2 + 2 = **4**.",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 10,
+   "thinking": false,
+   "reply": "2 + 2 = 4.",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 11,
+   "thinking": false,
+   "reply": "2 + 2 = 4.",
+   "flags": []
+  },
+  {
+   "prompt": "What is 2+2?",
+   "seed": 12,
+   "thinking": false,
+   "reply": "2+2 = 4.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 1,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 2,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 3,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 4,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 5,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 6,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 7,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 8,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 9,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 10,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 11,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Name a colour.",
+   "seed": 12,
+   "thinking": false,
+   "reply": "Blue.",
+   "flags": []
+  },
+  {
+   "prompt": "Help",
+   "seed": 1,
+   "thinking": false,
+   "reply": "It looks like you just said \"Help\" — I'm here! 😊\n\nTo get you the right help, could you tell me a<em> a bit more about what you need? For example:\n\n- **Coding/programming** — debugging, writing code, explaining concepts\n- **Math or science** — solving problems, explaining topics\n- **Writing** — essays, emails, editing, brainstorming\n- **Learning something new** — a language, a skill, a subject\n- **Using this chat** — how to do something here\n- **Something else**",
+   "flags": [
+    "tag",
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Help",
+   "seed": 2,
+   "thinking": false,
+   "reply": "It looks like you just said \"Help\" — I'm happy to help, but I百度一下 need a bit more detail to go on.\n\nWhat do you need help with? For example:\n\n- **Coding/programming** — a language, framework, or error message\n- **Writing/editing** — a document, email, or explanation\n- **Learning a topic** — math, science, history, etc.\n- **Using an app or tool** — something you're stuck on\n- **Something else entirely**\n\nTell me what you're trying to do (and any",
+   "flags": [
+    "script"
+   ]
+  },
+  {
+   "prompt": "Help",
+   "seed": 3,
+   "thinking": false,
+   "reply": "I'm here to help! 😊\n\nCould you tell me what you[ you need help with? A few questions to get started:\n\n1. **What's the going wrong or what are you trying to do?** — Are you getting an error message, seeing unexpected behavior, or starting something new?\n2. **What have you tried so far?**\n3. **Any relevant details** — error messages, code snippets, screenshots, what software/tool you're using, etc.\n\nFeel free to paste in whatever you have — code, logs, text — and I'll take a",
+   "flags": [
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Help",
+   "seed": 4,
+   "thinking": false,
+   "reply": "It looks like you just said \"Help\" — I'm here, but I accessible need a bit more detail to actually help you.\n\nWhat do you need help with? For example:\n\n- **Coding/tech** — debugging, explaining code, choosing tools\n- **Writing** — editing, drafting, summarizing\n- **Learning** — explaining a concept, math, science, history\n- **Planning** — schedules, projects, decisions\n- **Something else** — just describe it\n\nAlso, if you're in an emergency or crisis, please tell me and I'll point you to",
+   "flags": []
+  },
+  {
+   "prompt": "Help",
+   "seed": 5,
+   "thinking": false,
+   "reply": "I'd bePDF assistance! What do you need help with? Could you share more details about:\n\n- **What you're working on** (a specific task, question, or problem)\n- **What you've tried so far** (if anything)\n- **What kind of help you need** (explanation, troubleshooting, code, etc.)\n\nJust let me know and I'll do my best to assist you! 🙂",
+   "flags": []
+  },
+  {
+   "prompt": "Help",
+   "seed": 6,
+   "thinking": false,
+   "reply": "Hi there! 👋 I\n\n\nIt looks like your message just says \"Help\" — I'd love to help, but I need a bit more information about what you need help with.\n\nHere are some things you could tell me:\n\n- **What are you trying to do?** (e.g., write code, fix an error, understand a concept, solve a math problem, debug a script)\n- **What have you tried so far?** (if applicable)\n- **Any error messages or code snippets?** (paste them in)\n- **What language/tool/technology?**",
+   "flags": []
+  },
+  {
+   "prompt": "Help",
+   "seed": 7,
+   "thinking": false,
+   "reply": "It looks like your message got cut off—you just wrote \"Help\" with no details. I'm here to help, but Ifrom need to know what you need help with.\n\nCould you tell me more? For example:\n\n- **A question you're trying to answer** (math, science, history, etc.)\n- **Something you're trying to fix** (a device, code, a document)\n- **A task you're working on** (writing, planning, organizing)\n- **A problem you're stuck on** (technical, creative, personal)\n\nJust describe what's going",
+   "flags": []
+  },
+  {
+   "prompt": "Help",
+   "seed": 8,
+   "thinking": false,
+   "reply": "It looks like you just said \"Help\" — could you share a (little) more about what you need help with?\n\nFor example:\n- What are you trying to do? (code, math, writing, debugging, setup, etc.)\n- What have you tried so far?\n- Any error messages or screenshots?\n\nIf you paste the details (and any code/text), I’ll help you step by step.",
+   "flags": []
+  },
+  {
+   "prompt": "Help",
+   "seed": 9,
+   "thinking": false,
+   "reply": "It looks like your message just says \"Help\" — I'm happy to help, but I banged together a quick guess: you might be asking for general assistance, or maybe something specific is going wrong.\n\nCould you tell me a bit more about what you need? For example:\n\n- **Are you stuck on a coding problem?** (share the code/error)\n- **Do you need help with a tool or app?** (tell me which one)\n- **Are you looking for information on a topic?** (just name it)\n- **Is something broken on your computer/",
+   "flags": []
+  },
+  {
+   "prompt": "Help",
+   "seed": 10,
+   "thinking": false,
+   "reply": "It looks like your message just says \"Help\" — could you tell me what youIt looks like you just said \"Help\" — could you tell me what you need help with? For example:\n\n- **Coding/programming** — a bug, a language question, a project\n- **Writing/editing** — an essay, email, résumé, translation\n- **Math/science** — a problem to solve or concept to explain\n- **Learning something new** — a topic you want explained\n- **Tech support** — software, devices, troubleshooting\n- **Planning",
+   "flags": []
+  },
+  {
+   "prompt": "Help",
+   "seed": 11,
+   "thinking": false,
+   "reply": "I'm here to help! But I\n\n\nyou haven't told me what you need help with yet. 😊\n\nCould you share a bit more about what you're looking for? For example:\n\n- **A specific question** (math, coding, writing, science, etc.)\n- **Debugging** an error or code snippet\n- **Explaining** a concept\n- **Writing** or editing text\n- **Brainstorming** ideas\n- **Planning** something\n\nJust tell me what's on your mind, and I'll do my best to assist!",
+   "flags": [
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Help",
+   "seed": 12,
+   "thinking": false,
+   "reply": "It looks like your message just says \"Help\" — I'd be happy to help, but I need a bit more detail about what you need!\n\nHere are some things you could tell me:\n\n- **What are you trying to do?** (e.g., write code, fix an error, understand a concept, use a tool)\n- **What have you tried so far?**\n- **Any error messages or screenshots?** (you can paste text or describe them)\n- **What language/tool/software are you using?**\n\nFor example:\n- \"Help me debug this Python script",
+   "flags": []
+  },
+  {
+   "prompt": "Hi",
+   "seed": 1,
+   "thinking": true,
+   "reply": "Hi! How can<em> </em>can I help you today?",
+   "flags": [
+    "tag",
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hi",
+   "seed": 2,
+   "thinking": true,
+   "reply": "Hi! How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hi",
+   "seed": 3,
+   "thinking": true,
+   "reply": "Hi! How canHmm, let me fix that — Hi! What can I help you with today?",
+   "flags": []
+  },
+  {
+   "prompt": "hi",
+   "seed": 1,
+   "thinking": true,
+   "reply": "Hi there! How canHelps... \n\nHi there! What can I help you with today?",
+   "flags": []
+  },
+  {
+   "prompt": "hi",
+   "seed": 2,
+   "thinking": true,
+   "reply": "Hi! What can I#I help you with today?",
+   "flags": [
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "hi",
+   "seed": 3,
+   "thinking": true,
+   "reply": "Hi! How can## Heading\n\nHey there! What can I help you with today?",
+   "flags": [
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hello",
+   "seed": 1,
+   "thinking": true,
+   "reply": "Hello! How can<em> </em>can I help you today?",
+   "flags": [
+    "tag",
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hello",
+   "seed": 2,
+   "thinking": true,
+   "reply": "Hello! How can<｜end▁of▁sentence｜>acles can I help you with today?",
+   "flags": [
+    "tag",
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hello",
+   "seed": 3,
+   "thinking": true,
+   "reply": "Hello! How canHmm, let me just say: Hello! What can I help you with today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 1,
+   "thinking": true,
+   "reply": "Hey! How's itHelps... sorry, let me just say: Hey! 👋 What can I help you with today?",
+   "flags": []
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 2,
+   "thinking": true,
+   "reply": "The user just said \"Hey there!\" - a simple greeting. I should respond warmly and briefly, maybe ask what they'd like to# Hey there!\n\nHow can I help you today? Whether it's a question, a problem to solve, or just a chat — I'm here for it. 😊",
+   "flags": [
+    "symbol"
+   ]
+  },
+  {
+   "prompt": "Hey there!",
+   "seed": 3,
+   "thinking": true,
+   "reply": "Hey! 👋 What can I help you with today?",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 1,
+   "thinking": true,
+   "reply": "You're welcome! Happy to help anytime — just let me know if you have more questions.",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 2,
+   "thinking": true,
+   "reply": "You're welcome! Let me know if theregitignore there's anything else I can help with.",
+   "flags": []
+  },
+  {
+   "prompt": "Thanks!",
+   "seed": 3,
+   "thinking": true,
+   "reply": "You're welcome! 😊 Happy to help anytime — if you have follow-up questions or want to dig into anything else, just ask.",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 1,
+   "thinking": true,
+   "reply": "Good morning! ☀️ How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 2,
+   "thinking": true,
+   "reply": "Good morning! ☀️ How can I help you today?",
+   "flags": []
+  },
+  {
+   "prompt": "Good morning",
+   "seed": 3,
+   "thinking": true,
+   "reply": "Good morning! ☀️ How can I help you today?",
+   "flags": []
+  }
+ ]
+}

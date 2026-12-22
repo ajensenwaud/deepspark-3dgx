@@ -7,6 +7,7 @@ This recipe stands on other people's work. Thank you to:
 - **TensorFold** ([ashhart/TensorFold](https://github.com/ashhart/TensorFold), Apache-2.0) by Ash Hart. The engine,
   its DeepSeek-V4.1 family, server, kernels and build are TensorFold's, and so is TFQ, the format and converter that
   made the pack's experts. This recipe pins main at `49ed677c` and adds `patches-zig/`, which stay under Apache-2.0.
+  Patch 0015, the fix for garbled short replies, is TensorFold's own (#11122), after marksunner's report (#10967).
 - **Christopher Maher** ([Defilan](https://github.com/Defilan)) for serving this family on three tensor-parallel ranks
   (TensorFold #5540, carried as patch 0001).
 - **Mia's AI Lab** ([MiaAI-Lab](https://github.com/MiaAI-Lab)) for the float Engram projection (patch 0002), the
